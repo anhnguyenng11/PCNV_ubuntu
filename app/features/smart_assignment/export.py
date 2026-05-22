@@ -1,3 +1,11 @@
+"""
+Export helpers for the active department-only workflow.
+
+Final result is written as JSON and as a Markdown report that lists the
+assigned department and its subtasks. The Markdown report contains no person
+names, roles, or other people fields.
+"""
+
 from __future__ import annotations
 
 import json
@@ -34,22 +42,26 @@ def final_result_to_markdown(result: dict[str, Any]) -> str:
 
     for assignment in final_assignments:
         department = assignment.get("assigned_department", {})
-        lines.append(f"### {assignment.get('task_id', '')}: {assignment.get('task_name', '')}")
+        lines.append(
+            f"### {assignment.get('assignment_id', '')}: {assignment.get('task_name', '')}"
+        )
         lines.append("")
         lines.append(assignment.get("task_description", ""))
         lines.append("")
         if assignment.get("priority"):
             lines.append(f"- Priority: {assignment.get('priority', '')}")
         lines.append(f"- Department: {department.get('department_name', '')}")
+        if assignment.get("assignment_mode"):
+            lines.append(f"- Assignment mode: {assignment.get('assignment_mode', '')}")
         lines.append("")
         lines.append("#### Subtasks")
         lines.append("")
 
         for index, subtask in enumerate(assignment.get("subtasks", []), start=1):
-            person = subtask.get("assigned_person", {})
             lines.append(f"{index}. {subtask.get('subtask_name', '')}")
-            lines.append(f"   - Description: {subtask.get('subtask_description', '')}")
-            lines.append(f"   - Person: {person.get('person_name', '')} ({person.get('role', '')})")
+            description = subtask.get("subtask_description", "")
+            if description:
+                lines.append(f"   - {description}")
         lines.append("")
 
     return "\n".join(lines)

@@ -1,8 +1,13 @@
-# Agentic Task Assignment
+# PCNV — Department-Only Smart Assignment
 
-This project implements the workflow described in `AGENTIC_TASK_ASSIGNMENT_SYSTEM_INSTRUCTIONS.md`.
+This project assigns work to **departments only**. Each main task is routed
+either to one responsible department or to every loaded department, and is then
+decomposed into department-level subtasks. The active runtime never assigns a
+subtask to a person.
 
-It reads a Markdown task document, extracts main tasks, assigns each task to one department from static JSON profiles, and decomposes each task into exactly 2 subtasks assigned to people from the selected department.
+The previous people-assignment logic is preserved under
+[`app/features/smart_assignment/legacy_people_assignment/`](app/features/smart_assignment/legacy_people_assignment/)
+for reference, but the active app does not import it.
 
 ## Setup
 
@@ -13,18 +18,69 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Edit `.env` and set the key for the provider you want to use. The example file already includes the default server port, UI files, and profile JSON paths.
+Edit `.env` and set keys for the providers you use:
 
-- OpenAI: set `OPENAI_API_KEY`
-- Gemini: set `GEMINI_API_KEY`
-- Qwen3 OpenAI-compatible server: set `QWEN3_BASE_URL`, `QWEN3_API_KEY`, and `QWEN3_MODEL`
-- Mistral OCR: set `MISTRAL_API_KEY` if you want scanned PDF/image OCR.
+- OpenAI: `OPENAI_API_KEY`
+- Gemini: `GEMINI_API_KEY`
+- Qwen3 OpenAI-compatible server: `QWEN3_BASE_URL`, `QWEN3_API_KEY`, `QWEN3_MODEL`
+- Mistral OCR (required for profile ingest): `MISTRAL_API_KEY`
 
-## Run Qdrant
+## Profile Ingest (PDF -> Markdown -> JSON)
 
-`Hỏi đáp thông minh` uses Qdrant for `Kho tri thức`.
+The active profile ingest pipeline reads PDF files and runs Mistral OCR to
+produce Markdown, then extracts department profiles from that Markdown.
 
-Preferred for production: run Qdrant privately and leave `QDRANT_API_KEY` empty:
+Source/output folders:
+
+```text
+data/cache/profile/raw                            <- PDF profile files (one PDF per department)
+data/cache/profile/markdown                       <- OCR Markdown output (one .md per PDF)
+data/cache/profile/extracted/department_profile.json  <- combined extracted JSON (all departments)
+data/cache/profiles/department_profile.json       <- runtime profile (validated copy)
+```
+
+Run the default ingest:
+
+```bash
+python scripts/ingest_profiles.py
+```
+
+Useful flags:
+
+```bash
+# Override folders
+python scripts/ingest_profiles.py \
+  --input-dir data/cache/profile/raw \
+  --markdown-dir data/cache/profile/markdown \
+  --extracted-dir data/cache/profile/extracted
+
+# Force re-OCR or re-extract
+python scripts/ingest_profiles.py --force-ocr
+python scripts/ingest_profiles.py --force-extract
+
+# Validate an existing runtime profile and exit
+python scripts/ingest_profiles.py --validate-only
+
+# Legacy people-profile generation (NOT used by the active app)
+python scripts/ingest_profiles.py --legacy-generate-people
+```
+
+The runtime department profile uses the new schema:
+
+```json
+{
+  "department_id": "dept_<stable_hash>",
+  "department_name": "string",
+  "department_function": "string",
+  "department_responsibilities": ["string"],
+  "department_keywords": ["string"]
+}
+```
+
+Old fields such as `responsibilities`, `keywords`, `people`, `person_id`,
+`person_name`, and `assigned_person` are rejected during ingest and at runtime.
+
+## Run Qdrant (for Hỏi đáp / Kho tri thức)
 
 ```bash
 docker run -p 6333:6333 \
@@ -49,91 +105,7 @@ KNOWLEDGE_GEMINI_MODEL=gemini-3-flash-preview
 KNOWLEDGE_QWEN_MODEL=qwen3-32b
 ```
 
-For Qwen3, set:
-
-```text
-QWEN3_BASE_URL=http://<host>:8005/v1
-QWEN3_API_KEY=<your key>
-QWEN3_MODEL=qwen3-32b
-```
-
-`QDRANT_API_KEY` is only needed for Qdrant Cloud or a remote Qdrant instance with authentication enabled.
-
-## One-Time Ingest
-
-Place `PCNV_*.md` files in:
-
-```text
-data/input/pcnv/
-```
-
-Generate profile JSON:
-
-```bash
-python scripts/ingest_profiles.py --input-dir data/input/pcnv --output-dir data/cache/profiles
-```
-
-Validate existing profile JSON:
-
-```bash
-python scripts/ingest_profiles.py --input-dir data/input/pcnv --output-dir data/cache/profiles --validate-only
-```
-
-## Run HTML Dashboard
-
-The provided `web/foxai_dashboard2.html` dashboard connects these tabs to the backend:
-
-- `Hỏi đáp thông minh`
-- `Giao việc thông minh`
-
-### Hỏi Đáp Thông Minh / Kho Tri Thức
-
-In `Hỏi đáp thông minh`:
-
-- Click `Kho tri thức`.
-- Upload `.pdf`, `.docx`, `.txt`, or `.md`.
-- Optional: enter a document title.
-- Optional: enable overwrite if the same document already exists.
-- The backend stores the original file in `data/input/knowledge/raw/`.
-- OCR/extracted markdown is written to `data/input/knowledge/markdown/`.
-- Raw OCR JSON payloads and chunk cache are stored in `data/cache/knowledge/`.
-- Qdrant stores document vectors in `gov_docs` and chunk vectors in `gov_chunks`.
-
-Query flow:
-
-```text
-question -> search gov_docs -> search gov_chunks -> answer with sources
-```
-
-You can also ingest from the command line:
-
-```bash
-source .venv/bin/activate
-python scripts/ingest_knowledge.py path/to/document.pdf --replace-existing
-```
-
-### Giao Việc Thông Minh
-
-In that tab:
-
-- `Từ tài liệu OCR` calls the real assignment workflow.
-- The OCR tab accepts `.pdf` or `.docx` uploads. The backend OCRs the file to Markdown before feeding it to the AI.
-- Uploaded originals are stored in `data/input/smart_assignment/raw/` and the OCR'd Markdown in `data/input/smart_assignment/markdown/`.
-- `Hạn chót` and `Ước tính` are removed.
-- `Tổng quan nhân lực` shows only the total number of people from `people_profile.json`.
-- Each generated subtask is shown as a separate assignment card.
-- Each `Phân công cho` select contains all people from the matched department.
-- The AI-suggested person is marked with `(AI đề xuất)` inside the select.
-- If a user changes the AI-suggested person, the card shows `Cấp trên sửa`.
-- `Danh sách nhân sự` shows all people from all departments.
-- Person cards show role and department.
-- The assignment list shows a spinner and is disabled while AI processing is running.
-- Selecting a different `.pdf`/`.docx` file clears the previous assignment result on screen.
-- The subtask badge displays priority only when the backend returns one.
-- `AI Phân công tự động` only displays the generated assignment; it does not write output files.
-- `Lưu` writes the active tab's assignment result to `data/output/<source_file>_<document_id>.json` and `data/output/<source_file>_<document_id>.md`.
-
-Run:
+## Run the HTML Dashboard
 
 ```bash
 source .venv/bin/activate
@@ -144,4 +116,40 @@ Open:
 
 ```text
 http://127.0.0.1:8765
+```
+
+The dashboard connects these tabs to the backend:
+
+- `Hỏi đáp thông minh` (knowledge QA)
+- `Giao việc thông minh` (department-only smart assignment)
+
+### Giao Việc Thông Minh (department-only)
+
+- `Từ tài liệu OCR` accepts `.pdf` or `.docx`. Uploaded files are OCR'd to
+  Markdown before being fed to the workflow.
+- Uploaded originals: `data/input/smart_assignment/raw/`. OCR Markdown:
+  `data/input/smart_assignment/markdown/`.
+- Each main task is routed to exactly one department, or expanded to one
+  assignment per loaded department when the task targets all departments.
+- Each generated assignment shows the assigned department and exactly two
+  department-level subtasks. The UI no longer shows or edits person assignments.
+- The right-hand panel lists loaded departments and shows `Tổng bộ phận`.
+- `AI Phân công tự động` only renders results. Use `Lưu` to write
+  `data/output/<source_file>_<document_id>.json` and `.md`.
+
+### Active runtime backend endpoints
+
+```text
+GET  /api/departments      <- { departments: [...], total_departments: N }
+POST /api/assign-ocr       <- runs the workflow, returns the same shape + assignment payload
+POST /api/save-assignment  <- writes JSON + Markdown export
+```
+
+There is no `/api/people-summary` in the active app. The legacy people-assignment
+logic only lives behind explicit imports in `legacy_people_assignment/`.
+
+## Tests
+
+```bash
+python -m pytest tests
 ```

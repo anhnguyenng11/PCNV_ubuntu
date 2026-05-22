@@ -20,7 +20,7 @@ from app.features.knowledge_qa.vector_store import count_documents
 from app.features.smart_assignment.document_ingest import ingest_assignment_upload
 from app.features.smart_assignment.export import save_assignment_result
 from app.features.smart_assignment.service import run_assignment_workflow_from_text
-from app.shared.json_loader import load_department_profiles, load_people_profiles
+from app.shared.json_loader import load_department_profiles
 
 
 load_dotenv(ROOT / ".env")
@@ -36,23 +36,17 @@ def get_required_env(name: str) -> str:
     return value
 
 
-def get_people_data(include_people: bool = True) -> dict[str, Any]:
+def get_department_data() -> dict[str, Any]:
     department_path = get_required_env("DEPARTMENT_PROFILE_PATH")
-    people_path = get_required_env("PEOPLE_PROFILE_PATH")
     departments = load_department_profiles(department_path)
-    people = load_people_profiles(people_path)
-    data: dict[str, Any] = {"departments": departments, "total_people": len(people)}
-    if include_people:
-        data["people"] = people
-    return data
+    return {"departments": departments, "total_departments": len(departments)}
 
 
 def get_ocr_assignment(upload: dict[str, Any]) -> dict[str, Any]:
-    file_name = upload.get("file_name") or ""
     file_bytes = upload.get("file_bytes") or b""
     if not file_bytes:
         raise ValueError("Vui lòng chọn văn bản .pdf hoặc .docx.")
-    ingested = ingest_assignment_upload(file_name, file_bytes)
+    ingested = ingest_assignment_upload(upload.get("file_name") or "", file_bytes)
     selected_model = upload.get("model") or upload.get("provider")
     result = run_assignment_workflow_from_text(
         ingested["markdown_text"],
@@ -63,7 +57,7 @@ def get_ocr_assignment(upload: dict[str, Any]) -> dict[str, Any]:
         **result,
         "source_file": ingested["source_file"],
         "markdown_file_name": ingested["markdown_file_name"],
-        **get_people_data(),
+        **get_department_data(),
     }
 
 
@@ -109,8 +103,11 @@ class AppHandler(BaseHTTPRequestHandler):
         if self.path.startswith("/foxai_dashboard2.css"):
             self.send_css()
             return
-        if self.path.startswith("/api/people-summary"):
-            self.send_json(get_people_data(include_people=True))
+        if self.path.startswith("/api/departments"):
+            try:
+                self.send_json(get_department_data())
+            except Exception as exc:
+                self.send_json({"error": str(exc)}, status=500)
             return
         if self.path.startswith("/api/knowledge/summary"):
             try:

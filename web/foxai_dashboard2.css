@@ -262,15 +262,11 @@ textarea.form-input{resize:vertical;min-height:60px}
 .pri-low{background:#d6f0e8;color:#0f6e56}
 .assign-spinner{width:18px;height:18px;border:2px solid #c8dff6;border-top-color:var(--blue);border-radius:50%;animation:assign-spin .8s linear infinite;flex-shrink:0}
 @keyframes assign-spin{to{transform:rotate(360deg)}}
-.department-select,
-.assignee-select{font-size:12px;border:1px solid var(--border-mid);border-radius:var(--radius-md);padding:5px 9px;background:#fff;color:var(--text-primary);cursor:pointer;font-family:inherit;outline:none;min-width:150px}
-.assignee-select{width:280px;max-width:48vw;text-overflow:ellipsis}
-.staff-filter-select{width:100%;font-size:12px;border:1px solid var(--border-mid);border-radius:var(--radius-md);padding:6px 9px;background:#fff;color:var(--text-primary);cursor:pointer;font-family:inherit;outline:none}
+.department-select{font-size:12px;border:1px solid var(--border-mid);border-radius:var(--radius-md);padding:5px 9px;background:#fff;color:var(--text-primary);cursor:pointer;font-family:inherit;outline:none;min-width:150px}
+.department-filter-select{width:100%;font-size:12px;border:1px solid var(--border-mid);border-radius:var(--radius-md);padding:6px 9px;background:#fff;color:var(--text-primary);cursor:pointer;font-family:inherit;outline:none}
 .department-select:focus,
-.assignee-select:focus,
-.staff-filter-select:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(24,95,165,.15)}
-.department-warning,
-.assignee-warning{display:none;font-size:10px;background:#faeeda;color:#ba7517;border-radius:var(--radius-sm);padding:3px 7px;font-weight:600}
+.department-filter-select:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(24,95,165,.15)}
+.department-warning{display:none;font-size:10px;background:#faeeda;color:#ba7517;border-radius:var(--radius-sm);padding:3px 7px;font-weight:600}
 .section-divider{font-size:11px;font-weight:700;color:var(--blue-dark);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 8px;padding-bottom:5px;border-bottom:1.5px solid var(--blue-light)}
 .rating-star{color:#f0b429;font-size:12px}
 .workload-bar{height:6px;border-radius:3px;background:linear-gradient(90deg,#185fa5,#4d8ec4);position:relative}
