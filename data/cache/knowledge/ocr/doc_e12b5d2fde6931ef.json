@@ -1,0 +1,50 @@
+{
+  "pages": [
+    {
+      "index": 0,
+      "markdown": "BỘ CÔNG AN\nCỤC AN NINH MẠNG VÀ PCTP\nSỬ DỤNG CÔNG NGHỆ CAO\n\nSố: 2436 /A05-P7\n\nV/v đề nghị kiểm tra an ninh, an toàn mã nguồn hệ thống Bàn làm việc số, tương tác trao đổi công việc cho Đảng viên, công chức, viên chức Thành phố.\n\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nHà Nội, ngày 27 tháng 03 năm 2026\n\nSỞ KHOA HỌC VÀ CÔNG NGHỆ TP.HÀ NỘI\n\nDÊN SỐ: 9816\nNgày: 03/14/2026\nChuyên:\nSố và ký hiệu HS:\n\nKính gửi: Sở Khoa học và Công nghệ Hà Nội\n\nCăn cứ đề nghị tại Công văn số 1240/SKHCN-TTDLHN ngày 07/03/2026 của Sở Khoa học và Công nghệ Hà Nội về việc hỗ trợ rà quét, phát hiện mã độc, lỗ hổng, điểm yếu của Hệ thống Bàn làm việc số, tương tác trao đổi công việc cho Đảng viên, công chức, viên chức Thành phố, Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao đã tiến hành kiểm tra an ninh, an toàn mã nguồn phần mềm thuộc Hệ thống của Sở Khoa học và Công nghệ Hà Nội, kết quả trao đổi như sau:\n\nQua kiểm tra, Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao đã tiến hành đánh giá an ninh, an toàn mã nguồn phần mềm thuộc Hệ thống (SourceCode_HanoiWork.zip, mã hash: 54953de456edbc0588d15edb7cc56bcf), tại thời điểm kiểm tra, phần mềm phát hiện 509 lỗ hổng bảo mật mức độ nghiêm trọng, 791 lỗ hổng bảo mật mức độ cao; mô tả một số lỗ hổng cụ thể như sau:\n(1) Mật khẩu được viết cố định trong mã nguồn (Password Management : Hardcoded Password) tiềm ẩn rủi ro giúp kẻ tấn công có thể đăng nhập trái phép hệ thống, (2) Lỗ hổng chèn mã độc (Cross-Site-Scripting) tác động có thể đánh cắp và chiếm phiên đăng nhập hoặc thực hiện hành vi thay người dùng, (3) Thông tin đăng nhập được viết cố định trong mã nguồn (Credential Management : Hardcoded API Credentials) kẻ tấn công có thể sử dụng trái phép API gây rò rỉ dữ liệu hoặc phát sinh chi phí, (4) Rò rỉ thông tin xác thực do cấu hình sai OpenAPI (Open API Misconfiguration : Credential Leakage) do cấu hình sai khiến lộ thông tin xác thực tạo điều kiện cho kẻ tấn công vào hệ thống.",
+      "images": [],
+      "dimensions": {
+        "dpi": 87,
+        "height": 1018,
+        "width": 720
+      },
+      "tables": [],
+      "hyperlinks": [],
+      "header": null,
+      "footer": null,
+      "confidence_scores": null
+    },
+    {
+      "index": 1,
+      "markdown": "2\n\nNgày 14/03/2026, Sở Khoa học và Công nghệ Hà Nội đã phối hợp cùng các đơn vị liên quan khắc phục các lỗ hổng bảo mật đã được Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao chỉ ra và bàn giao tệp tin (SourceCode_HanoiWork.zip, mã hash: fa238afb08986b9821cd878a33f4ad04), tại thời điểm kiểm tra lần 02, các lỗi chỉ ra tại lần 01 đã được khắc phục.\n\nTừ tình hình trên, để tăng cường công tác đảm bảo an ninh mạng, Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao đề nghị Sở Khoa học và Công nghệ Hà Nội (1) Chủ động rà soát, khắc phục lỗ hổng bảo mật liên quan đến logic phần mềm (nếu có); (2) Rà soát các thư viện, hàm, mã nguồn thừa để tối ưu phần mềm, ngăn chặn nguy cơ mất an ninh mạng và khai thác, thu thập thông tin, dữ liệu trái phép; (3) Phối hợp cùng Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ caotiến hành kiểm tra, đánh giá an ninh mạng các phần mềm, hệ thống trước khi triển khai, vận hành chính thức hoặc khi có sự thay đổi trên hệ thống.\n\nCục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao trao đổi các đồng chí để phối hợp.\n\n**Nơi nhận:**\n- Như trên;\n- Đ/̣c Cục trưởng (để báo cáo);\n- Lưu: VT, A05(P7).ĐQA.04b.\n\nKT. CỤC TRƯỞNG\nPHÓ CỤC TRƯỞNG\n\n![img-0.jpeg](img-0.jpeg)",
+      "images": [
+        {
+          "id": "img-0.jpeg",
+          "top_left_x": 373,
+          "top_left_y": 617,
+          "bottom_right_x": 662,
+          "bottom_right_y": 745,
+          "image_base64": null,
+          "image_annotation": null
+        }
+      ],
+      "dimensions": {
+        "dpi": 87,
+        "height": 1018,
+        "width": 720
+      },
+      "tables": [],
+      "hyperlinks": [],
+      "header": null,
+      "footer": null,
+      "confidence_scores": null
+    }
+  ],
+  "model": "mistral-ocr-latest",
+  "usage_info": {
+    "pages_processed": 2,
+    "doc_size_bytes": 765046
+  },
+  "document_annotation": null
+}

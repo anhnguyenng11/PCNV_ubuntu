@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOXAI — Hành chính công thông minh</title>
+<link rel="stylesheet" href="foxai_dashboard2.css">
+</head>
+<body>
+<div class="shell">
+<div class="sidebar">
+  <div class="logo-bar"><img src="data:image/png;base64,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" alt="FOXAI"><div class="logo-bar-divider"></div><div class="logo-bar-text">Điều hành<br>chính quyền số<br>thông minh</div></div>
+  <nav class="nav">
+    <div class="nav-section">⚡ Chức năng chính</div>
+    <button class="nav-item active" onclick="nav('hoidap',this)">💬 Hỏi đáp thông minh</button>
+    <button class="nav-item" onclick="nav('tracuu',this)">🔍 Tra cứu &amp; Tìm kiếm</button>
+    <button class="nav-item" onclick="nav('soanthao',this)">✍️ Soạn thảo văn bản<span class="nav-badge">3</span></button>
+    <button class="nav-item" onclick="nav('ocr',this)">📄 Khai thác tài liệu (OCR)</button>
+    <button class="nav-item" onclick="nav('phantich',this)">🧠 Phân tích &amp; Tổng hợp</button>
+    <button class="nav-item" onclick="nav('giaoviec',this)">📋 Giao việc thông minh</button>
+    <div class="nav-section">🔧 Hệ thống</div>
+    <button class="nav-item" onclick="nav('ketnoi',this)">🔗 Kết nối hệ thống vệ tinh</button>
+    <button class="nav-item" onclick="nav('phanquyen',this)">🛡️ Phân quyền &amp; Bảo mật</button>
+  </nav>
+  <div class="user-bar">
+    <div class="avatar">NT</div>
+    <div class="user-info"><div class="user-name">Nguyễn Thị Thu</div><div class="user-role">Chuyên viên — Phòng Tổ chức</div></div>
+    <div class="role-badge">Cấp 2</div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <div class="page-title" id="ptitle">💬 Hỏi đáp thông minh hành chính công</div>
+    <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" placeholder="Tìm kiếm văn bản, quy định, thủ tục..."></div>
+    <div class="btn-icon notif-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+    <div class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+    <button id="global-settings-btn" class="btn-icon" type="button" onclick="openSettings()" title="Mô hình AI" aria-label="Mô hình AI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 .6 1.65 1.65 0 0 0-.4 1v.09a2 2 0 0 1-4 0V21a1.65 1.65 0 0 0-.4-1 1.65 1.65 0 0 0-1-.6 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-.6-1 1.65 1.65 0 0 0-1-.4H2.9a2 2 0 0 1 0-4H3a1.65 1.65 0 0 0 1-.4 1.65 1.65 0 0 0 .6-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-.6 1.65 1.65 0 0 0 .4-1V2.9a2 2 0 0 1 4 0V3a1.65 1.65 0 0 0 .4 1 1.65 1.65 0 0 0 1 .6 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 .6 1 1.65 1.65 0 0 0 1 .4h.09a2 2 0 0 1 0 4H21a1.65 1.65 0 0 0-1 .4 1.65 1.65 0 0 0-.6 1z"/></svg></button>
+  </div>
+
+  <div class="content">
+
+  <!-- VIEW 1: HỎI ĐÁP -->
+  <div class="view active" id="v-hoidap" style="flex-direction:row">
+    <div class="chat-area">
+      <div class="chat-header">
+        <div class="chat-title">🤖 Trợ lý AI — FOXAI Hành chính công</div>
+        <div class="ai-badge">🟢 Đang hoạt động</div>
+        <button class="kb-badge" onclick="openKnowledgeUpload()">📚 Kho tri thức <span id="knowledge-doc-count" class="kb-count">0 tài liệu</span></button>
+      </div>
+      <div class="msg-list" id="knowledge-chat-messages"></div>
+      <div class="input-row">
+        <div class="input-wrap">
+          <div class="attach-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Đính kèm</div>
+          <input id="knowledge-question-input" type="text" placeholder="Nhập câu hỏi hoặc yêu cầu soạn thảo... (hỗ trợ tiếng Anh, Trung, Pháp)" onkeydown="handleKnowledgeQuestionKey(event)">
+          <div class="tool-icons"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        </div>
+        <button class="send-btn" id="knowledge-send-btn" onclick="askKnowledgeQuestion()"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4z"/></svg></button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-tabs">
+        <div class="ptab active" onclick="switchPanelTab(this,'hd-chucnang')">Chức năng</div>
+        <div class="ptab" onclick="switchPanelTab(this,'hd-tailieu')">Tài liệu</div>
+        <div class="ptab" onclick="switchPanelTab(this,'hd-phanquyen')">Phân quyền</div>
+      </div>
+      <div class="panel-body">
+
+        <!-- TAB: CHỨC NĂNG -->
+        <div class="ptab-content active" id="hd-chucnang">
+          <div class="panel-section"><div class="ps-title">📊 Thống kê hôm nay</div><div class="stat-row"><div class="stat-mini"><div class="stat-num">47</div><div class="stat-lbl">Câu hỏi</div></div><div class="stat-mini"><div class="stat-num">12</div><div class="stat-lbl">Văn bản soạn</div></div><div class="stat-mini"><div class="stat-num">8</div><div class="stat-lbl">OCR</div></div><div class="stat-mini"><div class="stat-num">3</div><div class="stat-lbl">Bản dịch</div></div></div></div>
+          <div class="panel-section"><div class="ps-title">🤖 Công cụ AI</div>
+            <div class="func-card"><div class="func-icon" style="background:#e6f1fb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><div><div class="func-label">🔍 Tra cứu &amp; OCR</div><div class="func-desc">Tải lên, trích xuất, dịch đa ngôn ngữ</div></div></div>
+            <div class="func-card"><div class="func-icon" style="background:#e1f5ee"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M12 20h9M16.5 3.5l4 4L7 21H3v-4z"/></svg></div><div><div class="func-label">✍️ Soạn thảo Agent</div><div class="func-desc">Công văn, tờ trình, báo cáo tự động</div></div></div>
+            <div class="func-card"><div class="func-icon" style="background:#faeeda"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg></div><div><div class="func-label">🧠 Agent Tham mưu</div><div class="func-desc">Tóm tắt, cảnh báo rủi ro pháp lý</div></div></div>
+            <div class="func-card"><div class="func-icon" style="background:#eeedfe"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#534ab7" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><div><div class="func-label">🔗 Kết nối hệ thống</div><div class="func-desc">FOXAI ↔ phần mềm vệ tinh cũ</div></div></div>
+          </div>
+        </div>
+
+        <!-- TAB: TÀI LIỆU -->
+        <div class="ptab-content" id="hd-tailieu">
+          <div class="panel-section">
+            <div class="ps-title">💡 Được trích dẫn trong hội thoại (3)</div>
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#e6f1fb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+              <div style="flex:1"><div class="doc-name">Nghị định 15/2021/NĐ-CP</div><div class="doc-meta">Điều 43 · Cấp phép xây dựng · <span style="color:#3b6d11">Đã trích dẫn</span></div></div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+              <div style="flex:1"><div class="doc-name">Thông tư 09/2021/TT-BXD</div><div class="doc-meta">Hướng dẫn NĐ 15/2021 · <span style="color:#3b6d11">Đã trích dẫn</span></div></div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#faeeda"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+              <div style="flex:1"><div class="doc-name">Luật Đất đai 2024</div><div class="doc-meta">Hiệu lực 01/01/2025 · <span style="color:#ba7517">Cảnh báo</span></div></div>
+            </div>
+          </div>
+          <div class="panel-section">
+            <div class="ps-title">📁 Tài liệu gần đây của tôi</div>
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#e6f1fb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+              <div><div class="doc-name">Báo cáo tuần 18/2025.docx</div><div class="doc-meta">Nội bộ · Soạn thảo · 08:50</div></div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#eeedfe"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#534ab7" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+              <div><div class="doc-name">Hợp đồng thuê VP (EN).pdf</div><div class="doc-meta">OCR + Dịch · Hôm nay</div></div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+              <div><div class="doc-name">Tờ trình phê duyệt ngân sách Q2</div><div class="doc-meta">Nội bộ · Nháp · Hôm qua</div></div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#faeeda"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+              <div><div class="doc-name">31/2024/QĐ-UBND Hà Nội.pdf</div><div class="doc-meta">Tra cứu · 27/04</div></div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#e6f1fb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+              <div><div class="doc-name">CV phản hồi cấp phép XD.docx</div><div class="doc-meta">Soạn thảo · 26/04</div></div>
+            </div>
+          </div>
+          <div class="panel-section">
+            <div class="ps-title">📈 Thống kê tài liệu tháng này</div>
+            <div class="stat-row">
+              <div class="stat-mini"><div class="stat-num">64</div><div class="stat-lbl">Đã tra cứu</div></div>
+              <div class="stat-mini"><div class="stat-num">28</div><div class="stat-lbl">Đã soạn thảo</div></div>
+              <div class="stat-mini"><div class="stat-num">15</div><div class="stat-lbl">OCR xử lý</div></div>
+              <div class="stat-mini"><div class="stat-num">7</div><div class="stat-lbl">Bản dịch</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: PHÂN QUYỀN -->
+        <div class="ptab-content" id="hd-phanquyen">
+          <div class="panel-section">
+            <div class="ps-title">👤 Thông tin tài khoản</div>
+            <div style="background:var(--blue-light);border-radius:var(--radius-md);padding:10px 12px;margin-bottom:8px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <div style="width:32px;height:32px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff;flex-shrink:0">NT</div>
+                <div><div style="font-size:12px;font-weight:500;color:var(--blue-dark)">Nguyễn Thị Thu</div><div style="font-size:10px;color:var(--blue)">Chuyên viên — Phòng Tổ chức</div></div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span style="font-size:10px;background:#fff;color:var(--blue);border-radius:4px;padding:2px 7px;font-weight:500">Cấp 2</span>
+                <span style="font-size:10px;background:#fff;color:var(--blue);border-radius:4px;padding:2px 7px">Phòng Tổ chức</span>
+                <span style="font-size:10px;background:#eaf3de;color:#3b6d11;border-radius:4px;padding:2px 7px">Đang hoạt động</span>
+              </div>
+            </div>
+          </div>
+          <div class="panel-section">
+            <div class="ps-title">🔑 Quyền truy cập của tôi</div>
+            <div class="rbac-row"><span class="rbac-label">Hỏi đáp AI thông minh</span><span class="perm-badge perm-full">Toàn quyền</span></div>
+            <div class="rbac-row"><span class="rbac-label">Tra cứu văn bản PL</span><span class="perm-badge perm-full">Toàn quyền</span></div>
+            <div class="rbac-row"><span class="rbac-label">Soạn thảo văn bản</span><span class="perm-badge perm-full">Toàn quyền</span></div>
+            <div class="rbac-row"><span class="rbac-label">Khai thác tài liệu OCR</span><span class="perm-badge perm-full">Toàn quyền</span></div>
+            <div class="rbac-row"><span class="rbac-label">Phân tích &amp; Tổng hợp</span><span class="perm-badge perm-read">Chỉ đọc</span></div>
+            <div class="rbac-row"><span class="rbac-label">Hồ sơ nhân sự cán bộ</span><span class="perm-badge perm-read">Chỉ đọc</span></div>
+            <div class="rbac-row"><span class="rbac-label">Tài liệu mật / Tối mật</span><span class="perm-badge perm-none">Không có</span></div>
+            <div class="rbac-row"><span class="rbac-label">Quản trị hệ thống</span><span class="perm-badge perm-none">Không có</span></div>
+          </div>
+          <div class="panel-section">
+            <div class="ps-title">🌐 Phiên đăng nhập hiện tại</div>
+            <div style="font-size:11px;color:var(--text-secondary);line-height:1.8">
+              <div>📅 Đăng nhập: <b style="color:var(--text-primary)">29/04/2025 · 08:05</b></div>
+              <div>🌐 IP: <b style="color:var(--text-primary)">10.0.1.42</b> (Mạng nội bộ)</div>
+              <div>💻 Thiết bị: <b style="color:var(--text-primary)">Chrome · Windows 11</b></div>
+              <div>⏱ Thời gian còn lại: <b style="color:#3b6d11">24 phút</b></div>
+            </div>
+          </div>
+          <div class="panel-section">
+            <div class="ps-title">🕐 Lịch sử đăng nhập gần đây</div>
+            <div class="doc-item"><div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div><div class="doc-name">Đăng nhập thành công</div><div class="doc-meta">Hôm nay 08:05 · IP 10.0.1.42</div></div></div>
+            <div class="doc-item"><div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div><div class="doc-name">Đăng nhập thành công</div><div class="doc-meta">28/04 · 07:52 · IP 10.0.1.42</div></div></div>
+            <div class="doc-item"><div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div><div class="doc-name">Đăng nhập thành công</div><div class="doc-meta">25/04 · 08:10 · IP 10.0.1.42</div></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: TRA CỨU -->
+  <div class="view" id="v-tracuu">
+    <div class="page-body">
+      <div class="section-title">🔍 Tra cứu &amp; Tìm kiếm văn bản pháp luật</div>
+      <div class="card">
+        <div class="form-row">
+          <div class="form-group" style="flex:2"><div class="form-label">Từ khóa tìm kiếm</div><input class="form-input" type="text" value="giấy phép xây dựng nhà ở riêng lẻ"></div>
+          <div class="form-group"><div class="form-label">Loại văn bản</div><select class="form-select"><option>Tất cả loại</option><option>Nghị định</option><option>Thông tư</option><option>Quyết định</option><option>Công văn</option></select></div>
+          <div class="form-group"><div class="form-label">Lĩnh vực</div><select class="form-select"><option>Tất cả lĩnh vực</option><option selected>Xây dựng</option><option>Đất đai</option><option>Tài chính</option></select></div>
+          <div class="form-group" style="flex:0;min-width:auto"><div class="form-label">&nbsp;</div><button class="btn-outline primary" style="padding:7px 18px;font-size:13px">Tìm kiếm</button></div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px">Tìm thấy <b style="color:var(--text-primary)">24 văn bản</b> phù hợp</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Số hiệu</th><th>Tên văn bản</th><th>Loại</th><th>Ngày ban hành</th><th>Lĩnh vực</th><th>Độ liên quan</th><th></th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:500;color:var(--blue)">15/2021/NĐ-CP</td><td>Quy định chi tiết một số nội dung về quản lý dự án đầu tư xây dựng</td><td><span class="tag tag-blue">Nghị định</span></td><td>03/03/2021</td><td>Xây dựng</td><td><div class="progress-bar"><div class="progress-fill" style="width:96%"></div></div></td><td><button class="btn-outline primary" style="font-size:10px">Xem</button></td></tr>
+            <tr><td style="font-weight:500;color:var(--blue)">09/2021/TT-BXD</td><td>Hướng dẫn thực hiện Nghị định 15/2021/NĐ-CP về xây dựng</td><td><span class="tag tag-green">Thông tư</span></td><td>16/08/2021</td><td>Xây dựng</td><td><div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div></td><td><button class="btn-outline primary" style="font-size:10px">Xem</button></td></tr>
+            <tr><td style="font-weight:500;color:var(--blue)">31/2024/QĐ-UBND</td><td>Quy định cấp phép xây dựng nhà ở riêng lẻ trên địa bàn TP. Hà Nội</td><td><span class="tag tag-amber">Quyết định</span></td><td>12/05/2024</td><td>Xây dựng</td><td><div class="progress-bar"><div class="progress-fill" style="width:82%"></div></div></td><td><button class="btn-outline primary" style="font-size:10px">Xem</button></td></tr>
+            <tr><td style="font-weight:500;color:var(--blue)">18/2024/NĐ-CP</td><td>Nghị định sửa đổi, bổ sung một số điều của Luật Đất đai 2024</td><td><span class="tag tag-blue">Nghị định</span></td><td>01/01/2025</td><td>Đất đai</td><td><div class="progress-bar"><div class="progress-fill" style="width:71%"></div></div></td><td><button class="btn-outline primary" style="font-size:10px">Xem</button></td></tr>
+            <tr><td style="font-weight:500;color:var(--blue)">1234/SXD-QLXD</td><td>Hướng dẫn hồ sơ cấp phép xây dựng nhà ở tư nhân năm 2024</td><td><span class="tag tag-purple">Công văn</span></td><td>20/03/2024</td><td>Xây dựng</td><td><div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div></td><td><button class="btn-outline primary" style="font-size:10px">Xem</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:12px;background:var(--blue-light);border-radius:var(--radius-md);font-size:12px;color:var(--blue-dark)"><b>Tóm tắt AI:</b> Nghị định 15/2021/NĐ-CP và Thông tư 09/2021/TT-BXD là hai văn bản chính. Lưu ý bổ sung quy định Luật Đất đai 2024 (hiệu lực 01/01/2025).</div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: SOẠN THẢO -->
+  <div class="view" id="v-soanthao" style="flex-direction:row">
+    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+      <div class="page-body" style="flex:1;overflow-y:auto">
+        <div class="section-title">✍️ Soạn thảo văn bản hành chính</div>
+        <div class="form-row">
+          <div class="form-group"><div class="form-label">Loại văn bản</div><select class="form-select"><option selected>Công văn phản hồi</option><option>Tờ trình</option><option>Báo cáo tuần</option><option>Báo cáo tháng</option><option>Quyết định</option><option>Biên bản họp</option></select></div>
+          <div class="form-group"><div class="form-label">Đơn vị ban hành</div><select class="form-select"><option>UBND TP. Hà Nội</option><option>Sở Xây dựng Hà Nội</option><option>Phòng Quản lý đô thị</option></select></div>
+        </div>
+        <div class="form-group" style="margin-bottom:10px"><div class="form-label">Nội dung yêu cầu soạn thảo</div><textarea class="form-input">Soạn công văn phản hồi về hồ sơ cấp phép xây dựng nhà ở riêng lẻ cho ông Nguyễn Văn A, 12 Lý Thường Kiệt. Thông báo thiếu bản vẽ thiết kế, yêu cầu bổ sung trong 10 ngày.</textarea></div>
+        <div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn-outline primary" style="font-size:12px;padding:6px 14px">Tạo dự thảo AI</button><button class="btn-outline secondary" style="font-size:12px">Dùng mẫu có sẵn</button></div>
+
+        <!-- TOOLBAR -->
+        <div class="editor-toolbar">
+          <button class="tb-btn" onclick="fmt('bold')" title="In đậm"><b>B</b></button>
+          <button class="tb-btn" onclick="fmt('italic')" title="In nghiêng"><i>I</i></button>
+          <button class="tb-btn" onclick="fmt('underline')" title="Gạch chân"><u>U</u></button>
+          <div class="tb-sep"></div>
+          <button class="tb-btn" onclick="fmt('justifyLeft')" title="Căn trái">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+          </button>
+          <button class="tb-btn" onclick="fmt('justifyCenter')" title="Căn giữa">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+          <button class="tb-btn" onclick="fmt('justifyRight')" title="Căn phải">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="tb-sep"></div>
+          <button class="tb-btn" onclick="fmt('insertUnorderedList')" title="Danh sách">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+          </button>
+          <div class="tb-sep"></div>
+          <button class="tb-btn" onclick="docUndo()" title="Hoàn tác">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          </button>
+          <button class="tb-btn" onclick="docRedo()" title="Làm lại">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+          </button>
+          <div class="tb-sep"></div>
+          <button class="tb-btn" onclick="clearFmt()" title="Xóa định dạng" style="font-size:11px">Tx</button>
+          <span class="edit-mode-badge">✏️ Đang chỉnh sửa</span>
+          <span class="word-count" id="wc">0 từ</span>
+        </div>
+
+        <!-- EDITABLE DOCUMENT -->
+        <div class="card doc-editor" id="doc-body" contenteditable="true"
+             style="border:1.5px solid var(--blue-light);font-size:12px;line-height:1.9;flex:1;border-top:none;border-radius:0 0 var(--radius-lg) var(--radius-lg);margin-bottom:0;padding:16px 18px;outline:none"
+             oninput="updateWC()" onkeydown="handleKey(event)">
+
+          <div style="text-align:center;font-weight:600;margin-bottom:2px;font-size:13px">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+          <div style="text-align:center;font-size:11px;margin-bottom:14px">Độc lập – Tự do – Hạnh phúc<br><span style="color:var(--text-tertiary)">———</span></div>
+
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:12px">
+            <div><b>ỦY BAN NHÂN DÂN</b><br>THÀNH PHỐ HÀ NỘI<br>Số: <span style="color:var(--blue)">1247/UBND-XD</span></div>
+            <div style="text-align:right"><i>Hà Nội, ngày <span style="color:var(--blue)">29</span> tháng <span style="color:var(--blue)">04</span> năm <span style="color:var(--blue)">2025</span></i></div>
+          </div>
+
+          <div style="text-align:center;font-weight:600;margin:10px 0 3px;font-size:13px"><u>CÔNG VĂN</u></div>
+          <div style="text-align:center;font-size:11px;color:var(--text-secondary);margin-bottom:14px">V/v bổ sung hồ sơ đề nghị cấp giấy phép xây dựng</div>
+
+          <div style="margin-bottom:10px">Kính gửi: <b>Ông Nguyễn Văn A</b>, số 12 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội</div>
+
+          <div style="margin-bottom:10px">Căn cứ Nghị định số 15/2021/NĐ-CP ngày 03/3/2021 của Chính phủ quy định chi tiết một số nội dung về quản lý dự án đầu tư xây dựng; Thông tư số 09/2021/TT-BXD ngày 16/8/2021 của Bộ Xây dựng;</div>
+
+          <div style="margin-bottom:10px">Xét Đơn đề nghị cấp giấy phép xây dựng nhà ở riêng lẻ của Ông/Bà ngày 20/4/2025,</div>
+
+          <div style="margin-bottom:10px">UBND Thành phố Hà Nội thông báo: Hồ sơ đề nghị cấp giấy phép xây dựng còn <b>thiếu bản vẽ thiết kế</b> (mặt bằng, mặt cắt, mặt đứng theo tỉ lệ 1/50 hoặc 1/100) theo quy định tại Điều 43 Nghị định 15/2021/NĐ-CP.</div>
+
+          <div style="margin-bottom:16px">Đề nghị Ông/Bà bổ sung tài liệu trên trong vòng <b>10 ngày làm việc</b> kể từ ngày nhận được công văn này. Quá thời hạn trên, UBND Thành phố Hà Nội sẽ trả lại hồ sơ theo quy định.</div>
+
+          <div style="text-align:right;margin-top:16px">
+            <div>TM. ỦY BAN NHÂN DÂN</div>
+            <div><b>KT. CHỦ TỊCH</b></div>
+            <div><b>PHÓ CHỦ TỊCH</b></div>
+            <br><br>
+            <div><i>(Chữ ký và đóng dấu)</i></div>
+          </div>
+
+          <div style="margin-top:20px;font-size:11px;color:var(--text-tertiary);border-top:0.5px solid var(--border-light);padding-top:8px">
+            Nơi nhận:<br>
+            - Ông Nguyễn Văn A (thực hiện);<br>
+            - Sở Xây dựng Hà Nội (phối hợp);<br>
+            - Lưu VT, QL.
+          </div>
+        </div>
+
+      </div>
+      <div style="padding:10px 20px;border-top:0.5px solid var(--border-light);display:flex;gap:8px;align-items:center;background:var(--bg-primary);flex-shrink:0">
+        <button class="btn-outline primary" style="font-size:12px;padding:6px 14px" onclick="saveDoc()">Lưu bản nháp</button>
+        <button class="btn-outline secondary" style="font-size:12px">Xuất Word</button>
+        <button class="btn-outline secondary" style="font-size:12px">Xuất PDF</button>
+        <button class="btn-outline secondary" style="font-size:12px">Gửi duyệt</button>
+        <span id="save-toast" style="font-size:11px;color:#3b6d11;display:none;margin-left:4px">✓ Đã lưu</span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-tabs">
+        <div class="ptab active" onclick="switchPanelTab(this,'st-bannhap')">Bản nháp</div>
+        <div class="ptab" onclick="switchPanelTab(this,'st-mau')">Mẫu</div>
+        <div class="ptab" onclick="switchPanelTab(this,'st-lichsu')">Lịch sử</div>
+      </div>
+      <div class="panel-body">
+
+        <!-- TAB: BẢN NHÁP -->
+        <div class="ptab-content active" id="st-bannhap">
+          <div class="panel-section"><div class="ps-title">📝 Bản nháp đang soạn (3)</div>
+            <div class="doc-item"><div class="doc-icon" style="background:#e6f1fb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><div><div class="doc-name" style="color:var(--blue)">CV phản hồi cấp phép XD ← Đang xem</div><div class="doc-meta">Sửa lần cuối: 09:30 hôm nay</div></div></div>
+            <div class="doc-item"><div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><div><div class="doc-name">Tờ trình phê duyệt ngân sách Q2</div><div class="doc-meta">Hôm qua</div></div></div>
+            <div class="doc-item"><div class="doc-icon" style="background:#faeeda"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><div><div class="doc-name">Báo cáo tuần 18 - Phòng TC</div><div class="doc-meta">26/04</div></div></div>
+          </div>
+          <div class="panel-section"><div class="ps-title">✅ Kiểm tra thể thức AI</div>
+            <div class="risk-item risk-low" style="margin-bottom:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Số hiệu văn bản đúng định dạng</div>
+            <div class="risk-item risk-low" style="margin-bottom:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Căn cứ pháp lý trích dẫn đúng</div>
+            <div class="risk-item risk-med" style="margin-bottom:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Chưa có chữ ký số cơ quan</div>
+            <div class="risk-item risk-low"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Nội dung phù hợp luật hiện hành</div>
+          </div>
+        </div>
+
+        <!-- TAB: MẪU VĂN BẢN -->
+        <div class="ptab-content" id="st-mau">
+          <div class="panel-section">
+            <div class="ps-title">📋 Mẫu thường dùng</div>
+
+            <div class="func-card" style="margin-bottom:7px">
+              <div class="func-icon" style="background:#e6f1fb"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+              <div style="flex:1"><div class="func-label">Công văn phản hồi</div><div class="func-desc">Trả lời đơn kiến nghị, yêu cầu bổ sung hồ sơ</div></div>
+              <button class="btn-outline primary" style="font-size:10px;padding:3px 8px;flex-shrink:0">Dùng</button>
+            </div>
+
+            <div class="func-card" style="margin-bottom:7px">
+              <div class="func-icon" style="background:#e1f5ee"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div>
+              <div style="flex:1"><div class="func-label">Tờ trình</div><div class="func-desc">Trình lãnh đạo phê duyệt chủ trương, dự án</div></div>
+              <button class="btn-outline primary" style="font-size:10px;padding:3px 8px;flex-shrink:0">Dùng</button>
+            </div>
+
+            <div class="func-card" style="margin-bottom:7px">
+              <div class="func-icon" style="background:#faeeda"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div>
+              <div style="flex:1"><div class="func-label">Báo cáo tuần</div><div class="func-desc">Tổng hợp kết quả công tác 7 ngày qua</div></div>
+              <button class="btn-outline primary" style="font-size:10px;padding:3px 8px;flex-shrink:0">Dùng</button>
+            </div>
+
+            <div class="func-card" style="margin-bottom:7px">
+              <div class="func-icon" style="background:#eeedfe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#534ab7" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg></div>
+              <div style="flex:1"><div class="func-label">Báo cáo tháng</div><div class="func-desc">Tổng hợp chỉ tiêu, kết quả công tác tháng</div></div>
+              <button class="btn-outline primary" style="font-size:10px;padding:3px 8px;flex-shrink:0">Dùng</button>
+            </div>
+
+            <div class="func-card" style="margin-bottom:7px">
+              <div class="func-icon" style="background:#e6f1fb"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div style="flex:1"><div class="func-label">Biên bản cuộc họp</div><div class="func-desc">Ghi nhận nội dung, kết quả và phân công</div></div>
+              <button class="btn-outline primary" style="font-size:10px;padding:3px 8px;flex-shrink:0">Dùng</button>
+            </div>
+
+            <div class="func-card" style="margin-bottom:7px">
+              <div class="func-icon" style="background:#e1f5ee"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div style="flex:1"><div class="func-label">Quyết định hành chính</div><div class="func-desc">Ban hành chính sách, xử phạt, phê duyệt</div></div>
+              <button class="btn-outline primary" style="font-size:10px;padding:3px 8px;flex-shrink:0">Dùng</button>
+            </div>
+
+            <div class="func-card">
+              <div class="func-icon" style="background:#faeeda"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <div style="flex:1"><div class="func-label">Thông báo nội bộ</div><div class="func-desc">Thông tin tới cán bộ về lịch họp, quy định</div></div>
+              <button class="btn-outline primary" style="font-size:10px;padding:3px 8px;flex-shrink:0">Dùng</button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="ps-title">🏷 Mẫu theo lĩnh vực</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="tag tag-blue" style="cursor:pointer;padding:4px 9px">Xây dựng</span>
+              <span class="tag tag-green" style="cursor:pointer;padding:4px 9px">Đất đai</span>
+              <span class="tag tag-amber" style="cursor:pointer;padding:4px 9px">Tài chính</span>
+              <span class="tag tag-purple" style="cursor:pointer;padding:4px 9px">Nhân sự</span>
+              <span class="tag tag-blue" style="cursor:pointer;padding:4px 9px">Môi trường</span>
+              <span class="tag tag-green" style="cursor:pointer;padding:4px 9px">Giao thông</span>
+              <span class="tag tag-amber" style="cursor:pointer;padding:4px 9px">Y tế</span>
+              <span class="tag tag-purple" style="cursor:pointer;padding:4px 9px">Giáo dục</span>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="ps-title">📊 Thống kê sử dụng mẫu</div>
+            <div class="stat-row">
+              <div class="stat-mini"><div class="stat-num">47</div><div class="stat-lbl">Tổng mẫu</div></div>
+              <div class="stat-mini"><div class="stat-num">12</div><div class="stat-lbl">Dùng tháng này</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: LỊCH SỬ -->
+        <div class="ptab-content" id="st-lichsu">
+          <div class="panel-section">
+            <div class="ps-title">📤 Đã soạn thảo &amp; xuất bản (tháng 4)</div>
+
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div style="flex:1">
+                <div class="doc-name">CV phản hồi cấp phép XD (ông NVA)</div>
+                <div class="doc-meta">29/04 · Công văn · <span style="color:#3b6d11">Đã gửi duyệt</span></div>
+              </div>
+            </div>
+
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div style="flex:1">
+                <div class="doc-name">Báo cáo tuần 18 - Phòng Tổ chức</div>
+                <div class="doc-meta">28/04 · Báo cáo · <span style="color:#3b6d11">Đã phát hành</span></div>
+              </div>
+            </div>
+
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#faeeda"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+              <div style="flex:1">
+                <div class="doc-name">Tờ trình phê duyệt ngân sách Q2</div>
+                <div class="doc-meta">25/04 · Tờ trình · <span style="color:#ba7517">Chờ ký duyệt</span></div>
+              </div>
+            </div>
+
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div style="flex:1">
+                <div class="doc-name">Biên bản họp phiên 17/2025</div>
+                <div class="doc-meta">22/04 · Biên bản · <span style="color:#3b6d11">Đã phát hành</span></div>
+              </div>
+            </div>
+
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div style="flex:1">
+                <div class="doc-name">Quyết định điều động cán bộ số 03</div>
+                <div class="doc-meta">18/04 · Quyết định · <span style="color:#3b6d11">Đã phát hành</span></div>
+              </div>
+            </div>
+
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#e6f1fb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+              <div style="flex:1">
+                <div class="doc-name">CV mời họp chuyên đề CCHC</div>
+                <div class="doc-meta">15/04 · Công văn · <span style="color:#3b6d11">Đã phát hành</span></div>
+              </div>
+            </div>
+
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div style="flex:1">
+                <div class="doc-name">Báo cáo tháng 03/2025</div>
+                <div class="doc-meta">10/04 · Báo cáo · <span style="color:#3b6d11">Đã phát hành</span></div>
+              </div>
+            </div>
+
+            <div class="doc-item">
+              <div class="doc-icon" style="background:#fcebeb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e24b4a" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+              <div style="flex:1">
+                <div class="doc-name">Tờ trình xin bổ sung biên chế</div>
+                <div class="doc-meta">05/04 · Tờ trình · <span style="color:#a32d2d">Bị trả lại</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="ps-title">📈 Thống kê tháng 4/2025</div>
+            <div class="stat-row">
+              <div class="stat-mini"><div class="stat-num">28</div><div class="stat-lbl">Đã soạn thảo</div></div>
+              <div class="stat-mini"><div class="stat-num">24</div><div class="stat-lbl">Đã phát hành</div></div>
+              <div class="stat-mini"><div class="stat-num">3</div><div class="stat-lbl">Chờ ký duyệt</div></div>
+              <div class="stat-mini"><div class="stat-num">1</div><div class="stat-lbl">Bị trả lại</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: OCR -->
+  <div class="view" id="v-ocr" style="flex-direction:row">
+    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;padding:16px 20px;gap:10px">
+      <div class="section-title" style="margin-bottom:0">📄 Khai thác tài liệu — OCR &amp; Dịch thuật đa ngôn ngữ</div>
+      <div class="upload-zone">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--text-tertiary)"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <p>Kéo thả hoặc bấm để tải lên tài liệu</p><small>Hỗ trợ: PDF, Word, ảnh JPG/PNG — tối đa 50MB</small>
+      </div>
+      <div class="card" style="padding:12px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <div class="doc-icon" style="background:#faeeda;width:36px;height:36px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500">Hop_dong_thue_van_phong_EN.pdf</div><div style="font-size:11px;color:var(--text-secondary)">PDF · 2.3 MB · Xử lý xong lúc 08:42 hôm nay</div></div>
+          <span class="tag tag-green">Hoàn thành</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <div style="font-size:11px;background:var(--bg-secondary);padding:4px 10px;border-radius:4px;color:var(--text-secondary)">Ngôn ngữ gốc: <b>Tiếng Anh</b></div>
+          <div style="font-size:11px;background:var(--bg-secondary);padding:4px 10px;border-radius:4px;color:var(--text-secondary)">Dịch sang: <b>Tiếng Việt</b></div>
+          <div style="font-size:11px;background:var(--bg-secondary);padding:4px 10px;border-radius:4px;color:var(--text-secondary)">Độ tin cậy: <b style="color:#3b6d11">98.4%</b></div>
+        </div>
+        <div style="font-size:11px;font-weight:500;color:var(--text-secondary);margin-bottom:6px">Nội dung trích xuất:</div>
+        <div class="ocr-preview">COMMERCIAL LEASE AGREEMENT<br><br>This Agreement is entered into as of January 15, 2025, by and between LANDLORD: ABC Properties Co., Ltd., a company duly organized under the laws of Vietnam...<br><br>━━ BẢN DỊCH TIẾNG VIỆT ━━<br><br>HỢP ĐỒNG THUÊ VĂN PHÒNG THƯƠNG MẠI<br><br>Hợp đồng này được ký kết ngày 15 tháng 01 năm 2025, bởi và giữa BÊN CHO THUÊ: Công ty TNHH Bất động sản ABC, được thành lập hợp lệ theo pháp luật Việt Nam. Địa chỉ: Tầng 12, Tòa nhà Landmark, 12 Đường Láng, Đống Đa, Hà Nội...</div>
+        <div class="action-row" style="margin-top:10px"><button class="btn-outline primary">Xem bản dịch đầy đủ</button><button class="btn-outline secondary">Xuất Word</button><button class="btn-outline secondary">Tóm tắt AI</button></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--text-secondary)">
+        <span>Ngôn ngữ hỗ trợ:</span>
+        <span class="tag tag-blue">Tiếng Việt</span><span class="tag tag-blue">English</span><span class="tag tag-blue">中文</span><span class="tag tag-blue">Français</span><span class="tag tag-blue">日本語</span><span style="color:var(--text-tertiary)">+18 ngôn ngữ khác</span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-tabs"><div class="ptab active">Lịch sử OCR</div><div class="ptab">Cài đặt</div></div>
+      <div class="panel-body">
+        <div class="panel-section"><div class="ps-title">🕐 Đã xử lý hôm nay (8)</div>
+          <div class="doc-item"><div class="doc-icon" style="background:#faeeda"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div><div><div class="doc-name">Hop_dong_thue_VP_EN.pdf</div><div class="doc-meta">EN→VI · 98.4% · 08:42</div></div></div>
+          <div class="doc-item"><div class="doc-icon" style="background:#e6f1fb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><div><div class="doc-name">Bao_cao_kiem_toan_2024.docx</div><div class="doc-meta">VI · OCR · 96.1% · 07:55</div></div></div>
+          <div class="doc-item"><div class="doc-icon" style="background:#eeedfe"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#534ab7" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div><div><div class="doc-name">Phieu_de_xuat_CN.jpg</div><div class="doc-meta">ZH→VI · OCR · 94.7% · 07:20</div></div></div>
+          <div class="doc-item"><div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><div><div class="doc-name">GCN_quyen_su_dung_dat.pdf</div><div class="doc-meta">VI · OCR · 99.2% · Hôm qua</div></div></div>
+        </div>
+        <div class="panel-section"><div class="ps-title">📈 Thống kê tháng này</div>
+          <div class="stat-row"><div class="stat-mini"><div class="stat-num">142</div><div class="stat-lbl">Tài liệu OCR</div></div><div class="stat-mini"><div class="stat-num">37</div><div class="stat-lbl">Bản dịch</div></div><div class="stat-mini"><div class="stat-num">97%</div><div class="stat-lbl">Chính xác TB</div></div><div class="stat-mini"><div class="stat-num">5</div><div class="stat-lbl">Ngôn ngữ</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 5: PHÂN TÍCH -->
+  <div class="view" id="v-phantich" style="flex-direction:row">
+    <div style="flex:1;overflow-y:auto;padding:16px 20px">
+      <div class="section-title">🧠 Phân tích &amp; Tổng hợp — Agent Tham mưu AI</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn-outline primary" style="font-size:12px">Tải tài liệu lên để phân tích</button><button class="btn-outline secondary" style="font-size:12px">Chọn từ kho lưu trữ</button></div>
+      <div class="card" style="border-left:3px solid var(--blue)">
+        <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Biên bản họp UBND — Phiên 18/2025 (29/04/2025)</div>
+        <div class="analysis-block"><div class="analysis-label">📌 Tóm tắt điểm chính</div><div class="analysis-text">Phiên họp thảo luận 4 nội dung: (1) Phê duyệt ngân sách cải tạo đường vành đai 4 — 2.450 tỷ đồng; (2) Báo cáo tiến độ dự án nhà ở xã hội quận Long Biên; (3) Điều chỉnh quy hoạch khu đô thị mới Tây Hồ Tây; (4) Xét duyệt 3 đề án chuyển đổi số cấp sở.</div></div>
+        <div class="analysis-block"><div class="analysis-label">⚖️ Ý kiến trái chiều được ghi nhận</div><div class="analysis-text"><b>Về dự án vành đai 4:</b> 2/7 thành viên đề xuất kiểm tra lại phương án đền bù — cho rằng mức đề xuất thấp hơn 15% so với giá thị trường.<br><b>Về quy hoạch Tây Hồ Tây:</b> Sở Xây dựng yêu cầu đánh giá tác động môi trường bổ sung trước khi thông qua.</div></div>
+        <div class="analysis-block"><div class="analysis-label">📋 Nhiệm vụ được giao (Action items)</div><div class="analysis-text">
+          <div style="display:flex;align-items:flex-start;gap:6px;margin-bottom:6px"><span class="tag tag-red" style="flex-shrink:0;margin-top:1px">Khẩn</span>Sở Tài chính: hoàn thiện phương án đền bù vành đai 4 trước 05/05/2025</div>
+          <div style="display:flex;align-items:flex-start;gap:6px;margin-bottom:6px"><span class="tag tag-amber" style="flex-shrink:0;margin-top:1px">Ưu tiên</span>Sở TNMT: báo cáo đánh giá môi trường Tây Hồ Tây trước 15/05/2025</div>
+          <div style="display:flex;align-items:flex-start;gap:6px"><span class="tag tag-blue" style="flex-shrink:0;margin-top:1px">Thường</span>Phòng CNTT: triển khai 3 đề án chuyển đổi số Q2/2025</div>
+        </div></div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--red)">
+        <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e24b4a" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Cảnh báo rủi ro pháp lý</div>
+        <div class="risk-item risk-high"><b>Rủi ro cao:</b> Mức đền bù dự án vành đai 4 chưa phù hợp Điều 79 Luật Đất đai 2024 — có thể dẫn đến khiếu kiện hành chính.</div>
+        <div class="risk-item risk-med" style="margin-top:6px"><b>Rủi ro trung bình:</b> Quyết định điều chỉnh quy hoạch Tây Hồ Tây chưa hoàn thành đánh giá môi trường chiến lược theo Luật BVMT 2020.</div>
+        <div class="risk-item risk-low" style="margin-top:6px"><b>Rủi ro thấp:</b> Các đề án chuyển đổi số cần bổ sung phương án bảo vệ dữ liệu theo Nghị định 13/2023/NĐ-CP.</div>
+      </div>
+      <div style="display:flex;gap:8px"><button class="btn-outline primary" style="font-size:12px">Xuất báo cáo tóm tắt</button><button class="btn-outline secondary" style="font-size:12px">Soạn công văn action items</button><button class="btn-outline secondary" style="font-size:12px">Lưu vào kho tri thức</button></div>
+    </div>
+    <div class="panel">
+      <div class="panel-tabs"><div class="ptab active">Lịch sử</div><div class="ptab">Thống kê</div></div>
+      <div class="panel-body">
+        <div class="panel-section"><div class="ps-title">🗂 Phân tích gần đây</div>
+          <div class="doc-item"><div class="doc-icon" style="background:#e6f1fb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg></div><div><div class="doc-name" style="color:var(--blue)">BB họp phiên 18/2025 ← Hiện tại</div><div class="doc-meta">29/04 · 4 action items</div></div></div>
+          <div class="doc-item"><div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg></div><div><div class="doc-name">Báo cáo tài chính Q1/2025</div><div class="doc-meta">25/04 · 2 rủi ro</div></div></div>
+          <div class="doc-item"><div class="doc-icon" style="background:#faeeda"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg></div><div><div class="doc-name">Đề án cải tạo hệ thống CNTT</div><div class="doc-meta">22/04 · 5 action items</div></div></div>
+        </div>
+        <div class="panel-section"><div class="ps-title">📈 Thống kê tháng 4</div>
+          <div class="stat-row"><div class="stat-mini"><div class="stat-num">28</div><div class="stat-lbl">Tài liệu phân tích</div></div><div class="stat-mini"><div class="stat-num">12</div><div class="stat-lbl">Rủi ro phát hiện</div></div><div class="stat-mini"><div class="stat-num">64</div><div class="stat-lbl">Action items</div></div><div class="stat-mini"><div class="stat-num">91%</div><div class="stat-lbl">Độ chính xác AI</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 6: KẾT NỐI HỆ THỐNG -->
+  <div class="view" id="v-ketnoi">
+    <div class="page-body">
+      <div class="section-title">🔗 Kết nối hệ thống vệ tinh — Tích hợp dữ liệu liên thông</div>
+      <div class="section-sub">FOXAI kết nối đồng bộ dữ liệu với các phần mềm nghiệp vụ hiện có, đảm bảo thông tin liên thông phục vụ quản lý điều hành mà không cần thay thế hệ thống cũ.</div>
+      <div class="three-col">
+        <div class="metric-card"><div class="metric-num" style="color:var(--green)">7</div><div class="metric-label">Hệ thống đã kết nối</div><div class="metric-change metric-up">↑ 2 so với tháng trước</div></div>
+        <div class="metric-card"><div class="metric-num">2</div><div class="metric-label">Đang thiết lập</div><div class="metric-change" style="color:var(--amber)">Dự kiến 15/05/2025</div></div>
+        <div class="metric-card"><div class="metric-num" style="color:var(--blue)">99.2%</div><div class="metric-label">Uptime tổng hệ thống</div><div class="metric-change metric-up">↑ Ổn định</div></div>
+      </div>
+      <div class="section-title" style="font-size:13px;margin-bottom:10px">✅ Hệ thống đang kết nối</div>
+      <div class="conn-card"><div class="conn-icon" style="background:#e6f1fb">📋</div><div class="conn-info"><div class="conn-name">Hệ thống Một cửa điện tử (iGate)</div><div class="conn-status" style="color:var(--green)">● Đang hoạt động — Đồng bộ 1.243 hồ sơ hôm nay</div></div><div style="font-size:11px;color:var(--text-tertiary);margin-right:8px">Cập nhật: 09:31</div><button class="conn-btn connected">Đã kết nối</button></div>
+      <div class="conn-card"><div class="conn-icon" style="background:#e1f5ee">💰</div><div class="conn-info"><div class="conn-name">Phần mềm Kế toán — MISA QLNS</div><div class="conn-status" style="color:var(--green)">● Đang hoạt động — Đồng bộ số liệu tài chính Q1</div></div><div style="font-size:11px;color:var(--text-tertiary);margin-right:8px">Cập nhật: 08:00</div><button class="conn-btn connected">Đã kết nối</button></div>
+      <div class="conn-card"><div class="conn-icon" style="background:#faeeda">🗂️</div><div class="conn-info"><div class="conn-name">Hệ thống Quản lý văn bản (VNPT eOffice)</div><div class="conn-status" style="color:var(--green)">● Đang hoạt động — 87 văn bản mới trong tuần</div></div><div style="font-size:11px;color:var(--text-tertiary);margin-right:8px">Cập nhật: 09:00</div><button class="conn-btn connected">Đã kết nối</button></div>
+      <div class="conn-card"><div class="conn-icon" style="background:#eeedfe">👥</div><div class="conn-info"><div class="conn-name">Phần mềm Quản lý nhân sự (HRM)</div><div class="conn-status" style="color:var(--green)">● Đang hoạt động — 412 cán bộ đồng bộ</div></div><div style="font-size:11px;color:var(--text-tertiary);margin-right:8px">Cập nhật: 08:30</div><button class="conn-btn connected">Đã kết nối</button></div>
+      <div class="conn-card"><div class="conn-icon" style="background:#e6f1fb">🏛️</div><div class="conn-info"><div class="conn-name">Cổng thông tin điện tử Hà Nội (hanoi.gov.vn)</div><div class="conn-status" style="color:var(--green)">● Đang hoạt động — Đồng bộ văn bản pháp lý hàng ngày</div></div><div style="font-size:11px;color:var(--text-tertiary);margin-right:8px">Cập nhật: 06:00</div><button class="conn-btn connected">Đã kết nối</button></div>
+      <div class="conn-card" style="border:0.5px dashed var(--border-mid);background:var(--bg-secondary)"><div class="conn-icon" style="background:#f0f0ee">📊</div><div class="conn-info"><div class="conn-name">Hệ thống Thống kê — TCTK Data</div><div class="conn-status" style="color:var(--amber)">◌ Đang thiết lập — dự kiến 10/05/2025</div></div><button class="conn-btn connect">Thiết lập</button></div>
+      <div class="conn-card" style="border:0.5px dashed var(--border-mid);background:var(--bg-secondary)"><div class="conn-icon" style="background:#f0f0ee">🔍</div><div class="conn-info"><div class="conn-name">CSDL Quốc gia về dân cư (Bộ Công an)</div><div class="conn-status" style="color:var(--amber)">◌ Chờ phê duyệt kết nối</div></div><button class="conn-btn connect">Yêu cầu kết nối</button></div>
+    </div>
+  </div>
+
+  <!-- VIEW 7: PHÂN QUYỀN -->
+  <div class="view" id="v-phanquyen" style="flex-direction:row">
+    <div style="flex:1;overflow-y:auto;padding:16px 20px">
+      <div class="section-title">🛡️ Quản trị dữ liệu &amp; Phân quyền thông minh (RBAC)</div>
+      <div class="three-col">
+        <div class="metric-card"><div class="metric-num">412</div><div class="metric-label">Tổng số tài khoản</div></div>
+        <div class="metric-card"><div class="metric-num" style="color:var(--green)">389</div><div class="metric-label">Đang hoạt động</div></div>
+        <div class="metric-card"><div class="metric-num" style="color:var(--red)">3</div><div class="metric-label">Truy cập bất thường</div></div>
+      </div>
+      <div class="section-title" style="font-size:13px;margin-bottom:10px">📊 Ma trận phân quyền theo vai trò</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tài nguyên / Module</th><th style="text-align:center">Lãnh đạo Cấp 1</th><th style="text-align:center">Chuyên viên Cấp 2</th><th style="text-align:center">Nhân viên Cấp 3</th><th style="text-align:center">Khách/Công dân</th></tr></thead>
+          <tbody>
+            <tr><td>Hỏi đáp AI thông minh</td><td style="text-align:center"><span class="perm-badge perm-full">Toàn quyền</span></td><td style="text-align:center"><span class="perm-badge perm-full">Toàn quyền</span></td><td style="text-align:center"><span class="perm-badge perm-read">Có giới hạn</span></td><td style="text-align:center"><span class="perm-badge perm-none">Không có</span></td></tr>
+            <tr><td>Tra cứu văn bản pháp luật</td><td style="text-align:center"><span class="perm-badge perm-full">Toàn quyền</span></td><td style="text-align:center"><span class="perm-badge perm-full">Toàn quyền</span></td><td style="text-align:center"><span class="perm-badge perm-full">Toàn quyền</span></td><td style="text-align:center"><span class="perm-badge perm-read">Công khai</span></td></tr>
+            <tr><td>Soạn thảo văn bản</td><td style="text-align:center"><span class="perm-badge perm-full">Toàn quyền</span></td><td style="text-align:center"><span class="perm-badge perm-full">Toàn quyền</span></td><td style="text-align:center"><span class="perm-badge perm-read">Chỉ đọc</span></td><td style="text-align:center"><span class="perm-badge perm-none">Không có</span></td></tr>
+            <tr><td>Khai thác tài liệu (OCR)</td><td style="text-align:center"><span class="perm-badge perm-full">Toàn quyền</span></td><td style="text-align:center"><span class="perm-badge perm-full">Toàn quyền</span></td><td style="text-align:center"><span class="perm-badge perm-read">Chỉ đọc</span></td><td style="text-align:center"><span class="perm-badge perm-none">Không có</span></td></tr>
+            <tr><td>Hồ sơ nhân sự cán bộ</td><td style="text-align:center"><span class="perm-badge perm-full">Toàn quyền</span></td><td style="text-align:center"><span class="perm-badge perm-read">Chỉ đọc</span></td><td style="text-align:center"><span class="perm-badge perm-none">Không có</span></td><td style="text-align:center"><span class="perm-badge perm-none">Không có</span></td></tr>
+            <tr><td>Tài liệu mật / Tối mật</td><td style="text-align:center"><span class="perm-badge perm-read">Theo phạm vi</span></td><td style="text-align:center"><span class="perm-badge perm-none">Không có</span></td><td style="text-align:center"><span class="perm-badge perm-none">Không có</span></td><td style="text-align:center"><span class="perm-badge perm-none">Không có</span></td></tr>
+            <tr><td>Quản trị hệ thống &amp; RBAC</td><td style="text-align:center"><span class="perm-badge perm-full">Toàn quyền</span></td><td style="text-align:center"><span class="perm-badge perm-none">Không có</span></td><td style="text-align:center"><span class="perm-badge perm-none">Không có</span></td><td style="text-align:center"><span class="perm-badge perm-none">Không có</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="section-title" style="font-size:13px;margin-bottom:10px">👥 Quản lý tài khoản cán bộ</div>
+      <div class="card" style="padding:12px 14px">
+        <div class="user-row"><div class="u-avatar" style="background:#e6f1fb;color:#185fa5">NTT</div><div style="flex:1"><div class="u-name">Nguyễn Thị Thu</div><div class="u-dept">Phòng Tổ chức — Đăng nhập 09:10 hôm nay</div></div><select class="level-select"><option>Cấp 2</option><option>Cấp 1</option><option>Cấp 3</option></select><div class="toggle on" style="margin-left:8px"></div></div>
+        <div class="user-row"><div class="u-avatar" style="background:#eeedfe;color:#534ab7">PVH</div><div style="flex:1"><div class="u-name">Phạm Văn Hùng</div><div class="u-dept">Phòng Hành chính — Đăng nhập 08:45 hôm nay</div></div><select class="level-select"><option>Cấp 1</option><option>Cấp 2</option><option>Cấp 3</option></select><div class="toggle on" style="margin-left:8px"></div></div>
+        <div class="user-row"><div class="u-avatar" style="background:#e1f5ee;color:#0f6e56">LTM</div><div style="flex:1"><div class="u-name">Lê Thị Mai</div><div class="u-dept">Phòng Tài chính — Đăng nhập 08:20 hôm nay</div></div><select class="level-select"><option>Cấp 2</option><option>Cấp 1</option><option>Cấp 3</option></select><div class="toggle on" style="margin-left:8px"></div></div>
+        <div class="user-row" style="background:#fcebeb;border-radius:var(--radius-md);padding-left:8px"><div class="u-avatar" style="background:#f09595;color:#501313">TNK</div><div style="flex:1"><div class="u-name">Trần Ngọc Kiên</div><div class="u-dept" style="color:#a32d2d">⚠ Phát hiện 3 lần đăng nhập bất thường từ IP lạ — 02:15 hôm nay</div></div><select class="level-select"><option>Cấp 3</option><option>Cấp 2</option><option>Cấp 1</option></select><div class="toggle" style="margin-left:8px"></div></div>
+        <div class="user-row"><div class="u-avatar" style="background:#faeeda;color:#633806">BQT</div><div style="flex:1"><div class="u-name">Bùi Quang Trung</div><div class="u-dept">Phòng CNTT — Đăng nhập 07:55 hôm nay</div></div><select class="level-select"><option>Cấp 2</option><option>Cấp 1</option><option>Cấp 3</option></select><div class="toggle on" style="margin-left:8px"></div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn-outline primary" style="font-size:12px">Thêm tài khoản</button><button class="btn-outline secondary" style="font-size:12px">Xuất báo cáo truy cập</button><button class="btn-outline secondary" style="font-size:12px;color:#a32d2d;border-color:#f09595">Xem cảnh báo bảo mật (3)</button></div>
+    </div>
+    <div class="panel">
+      <div class="panel-tabs"><div class="ptab active">Nhật ký</div><div class="ptab">Cảnh báo</div></div>
+      <div class="panel-body">
+        <div class="panel-section"><div class="ps-title">📋 Nhật ký truy cập gần đây</div>
+          <div class="doc-item"><div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div><div class="doc-name">NTT đăng nhập thành công</div><div class="doc-meta">09:10 · IP 10.0.1.42</div></div></div>
+          <div class="doc-item"><div class="doc-icon" style="background:#e1f5ee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div><div class="doc-name">PVH truy cập hồ sơ nhân sự</div><div class="doc-meta">08:52 · Cấp 1 · Phạm vi phép</div></div></div>
+          <div class="doc-item"><div class="doc-icon" style="background:#fcebeb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e24b4a" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div><div class="doc-name" style="color:#a32d2d">TNK đăng nhập từ IP lạ</div><div class="doc-meta">02:15 · IP 203.x.x.x · Bị khóa</div></div></div>
+          <div class="doc-item"><div class="doc-icon" style="background:#faeeda"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div><div class="doc-name">LTM thử truy cập tài liệu mật</div><div class="doc-meta">Hôm qua 16:40 · Từ chối</div></div></div>
+        </div>
+        <div class="panel-section"><div class="ps-title">🔒 Tùy chọn bảo mật</div>
+          <div class="rbac-row"><span class="rbac-label">Xác thực 2 bước (2FA)</span><div class="toggle on"></div></div>
+          <div class="rbac-row"><span class="rbac-label">Tự động khóa IP lạ</span><div class="toggle on"></div></div>
+          <div class="rbac-row"><span class="rbac-label">Ghi log toàn bộ truy cập</span><div class="toggle on"></div></div>
+          <div class="rbac-row"><span class="rbac-label">Mã hóa dữ liệu mật</span><div class="toggle on"></div></div>
+          <div class="rbac-row"><span class="rbac-label">Phiên tự động hết hạn (30p)</span><div class="toggle on"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- VIEW: GIAO VIỆC THÔNG MINH -->
+  <div class="view" id="v-giaoviec" style="flex-direction:row">
+
+    <!-- LEFT: Task assignment panel -->
+    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;padding:14px 14px;gap:6px;background:linear-gradient(180deg,#edf5fd 0%,#f7fbff 100%)">
+
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+        <div style="font-size:14px;font-weight:700;color:var(--blue-dark)">📋 Giao việc thông minh — Phân công AI</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-outline primary" style="font-size:12px;padding:5px 12px" onclick="runAIAssign(this)">🤖 Phân công tự động</button>
+          <button id="save-assign-btn" class="btn-outline secondary save-assign-btn" onclick="saveAssign()">💾 Lưu</button>
+        </div>
+      </div>
+
+      <!-- Source tabs -->
+      <div class="tab-btn-group" style="flex-shrink:0">
+        <button class="tab-btn on" onclick="switchSrc(this,'src-ocr')">📄 Từ tài liệu OCR</button>
+        <button class="tab-btn" onclick="switchSrc(this,'src-sys')">🔗 Từ hệ thống tích hợp</button>
+        <button class="tab-btn" onclick="switchSrc(this,'src-manual')">✏️ Nhập thủ công</button>
+      </div>
+
+      <div id="ocr-upload-row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0">
+        <button class="btn-outline secondary source-action-btn add-task-source-btn" style="font-size:12px" onclick="addManualAssignment()">+ Thêm đầu việc</button>
+        <label class="btn-outline secondary source-action-btn" style="font-size:12px;cursor:pointer">
+          📄 Chọn văn bản (PDF/DOCX)
+          <input id="ocr-file-input" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="onOcrFileSelected(this)" style="display:none">
+        </label>
+        <!-- <span id="ocr-file-name" style="font-size:11px;color:var(--text-secondary)">Chưa chọn file. Hỗ trợ PDF/DOCX, hệ thống sẽ OCR thành Markdown.</span> -->
+      </div>
+
+      <div id="manual-output-row" style="display:none;align-items:flex-start;gap:8px;flex-wrap:nowrap;flex-shrink:0">
+        <button class="btn-outline secondary source-action-btn add-task-source-btn" style="font-size:12px" onclick="addManualAssignment()">+ Thêm đầu việc</button>
+        <div class="manual-output-field">
+          <!-- <label class="manual-output-label" for="manual-output-name">Tên file xuất</label> -->
+          <input id="manual-output-name" class="form-input" type="text" placeholder="Nhập tên file xuất" oninput="syncManualOutputName()">
+          <div id="manual-output-error" style="display:none;font-size:11px;color:var(--red)">Vui lòng nhập tên file xuất.</div>
+        </div>
+      </div>
+
+      <!-- Task list -->
+      <div id="assignment-list" style="flex:1;overflow-y:auto;padding-right:4px">
+        <div class="section-divider">Danh sách công việc cần phân công</div>
+        <div class="task-row">
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">
+            Chọn văn bản (.pdf hoặc .docx), sau đó bấm <b>Phân công tự động</b>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Staff panel -->
+    <div style="width:300px;border-left:0.5px solid var(--border-light);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#f0f7ff 0%,#edf5fd 100%)">
+
+      <!-- Staff tabs -->
+      <div style="padding:10px 12px 0;border-bottom:0.5px solid var(--border-light);flex-shrink:0">
+        <div style="font-size:11px;font-weight:700;color:var(--blue-dark);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px">👥 Danh sách nhân sự</div>
+        <select id="staff-department-filter" class="staff-filter-select" onchange="onStaffDepartmentChange(this)" style="margin-bottom:10px">
+          <option value="all">Tất cả</option>
+        </select>
+      </div>
+
+      <div id="staff-list" style="flex:1;overflow-y:auto;padding:10px 12px">
+        <div class="nv-card">
+          <div style="font-size:11px;color:var(--text-secondary);line-height:1.6">Chưa có dữ liệu nhân sự.</div>
+        </div>
+
+      </div>
+
+      <!-- Summary footer -->
+      <div style="padding:10px 12px;border-top:0.5px solid var(--border-light);background:#fff;flex-shrink:0">
+        <div style="font-size:10px;font-weight:700;color:var(--blue-dark);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">📊 Tổng quan nhân lực</div>
+        <div style="display:grid;grid-template-columns:1fr;gap:6px">
+          <div style="background:var(--blue-light);border-radius:6px;padding:6px;text-align:center"><div id="people-total" style="font-size:14px;font-weight:700;color:var(--blue)">Chưa có dữ liệu</div><div style="font-size:10px;color:var(--blue)">Tổng nhân sự</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div><!-- end content -->
+</div><!-- end main -->
+</div><!-- end shell -->
+
+<div id="settings-modal" class="assignment-edit-modal" onclick="closeSettings(event)">
+  <div class="assignment-edit-panel" style="width:min(420px,92vw);transform:translateY(-80px)" onclick="event.stopPropagation()">
+    <div class="assignment-edit-head">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--blue-dark)">Setting</div>
+        <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">Model sẽ áp dụng cho mọi tab có sử dụng AI.</div>
+      </div>
+      <button class="btn-outline secondary" onclick="closeSettings()" style="font-size:12px">Đóng</button>
+    </div>
+    <div class="assignment-edit-body">
+      <div class="form-group">
+        <div class="form-label">Model</div>
+        <select id="settings-provider" class="form-select" onchange="updateDraftSetting('provider',this.value)">
+          <option value="openai">Qwen/Qwen3.6-35B</option>
+          <option value="gemini">Qwen/Qwen3.6-35B-A3B-FP16</option>
+          <option value="qwen">Qwen3-35B</option>
+        </select>
+      </div>
+    </div>
+    <div class="assignment-edit-footer" style="justify-content:flex-end">
+      <button id="save-settings-btn" class="btn-outline primary save-settings-btn" onclick="saveSettings()">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<div id="knowledge-upload-modal" class="assignment-edit-modal" onclick="closeKnowledgeUpload(event)">
+  <div class="assignment-edit-panel" style="width:min(520px,92vw);transform:translateY(-60px)" onclick="event.stopPropagation()">
+    <div class="assignment-edit-head">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--blue-dark)">Kho tri thức</div>
+        <div id="knowledge-doc-summary" style="font-size:11px;color:var(--text-secondary);margin-top:2px">Hiện có 0 tài liệu trong kho tri thức.</div>
+      </div>
+      <button class="btn-outline secondary" onclick="closeKnowledgeUpload()" style="font-size:12px">Đóng</button>
+    </div>
+    <div class="assignment-edit-body">
+      <div class="form-group" style="margin-bottom:10px">
+        <div class="form-label">Tài liệu</div>
+        <input id="knowledge-file-input" class="form-input" type="file" accept=".pdf,.docx,.txt,.md">
+      </div>
+      <div class="form-group" style="margin-bottom:10px">
+        <div class="form-label">Tên tài liệu</div>
+        <input id="knowledge-title-input" class="form-input" type="text" placeholder="Để trống để dùng tên file">
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary);margin:6px 0 10px">
+        <input id="knowledge-replace-input" type="checkbox">
+        Ghi đè nếu tài liệu đã tồn tại
+      </label>
+      <div id="knowledge-upload-status" style="font-size:12px;color:var(--text-secondary);line-height:1.6"></div>
+    </div>
+    <div class="assignment-edit-footer" style="justify-content:flex-end">
+      <button id="knowledge-upload-btn" class="btn-outline primary" onclick="uploadKnowledgeDocument()" style="font-size:12px;padding:6px 14px">Thêm vào kho tri thức</button>
+    </div>
+  </div>
+</div>
+
+<div id="assignment-edit-modal" class="assignment-edit-modal" onclick="closeAssignmentEditor(event)">
+  <div class="assignment-edit-panel" onclick="event.stopPropagation()">
+    <div class="assignment-edit-head">
+      <div>
+        <div id="assignment-edit-title" style="font-size:13px;font-weight:700;color:var(--blue-dark)">Chỉnh sửa đầu việc</div>
+        <div id="assignment-edit-subtitle" style="font-size:11px;color:var(--text-secondary);margin-top:2px">Cập nhật tên, ghi chú và các đầu việc nhỏ.</div>
+      </div>
+      <button class="btn-outline secondary" onclick="closeAssignmentEditor()" style="font-size:12px">Đóng</button>
+    </div>
+    <div id="assignment-edit-body" class="assignment-edit-body"></div>
+    <div class="assignment-edit-footer">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-outline secondary" onclick="addSubtaskFromEditor()" style="font-size:12px">+ Thêm đầu việc nhỏ</button>
+        <button id="delete-assignment-btn" class="btn-outline danger" onclick="deleteCurrentAssignment()" style="font-size:12px">Xoá đầu việc to</button>
+      </div>
+      <button class="btn-outline primary" onclick="saveAssignmentEditor()" style="font-size:12px;padding:6px 14px">Lưu chỉnh sửa</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TITLES = {
+  hoidap:"Hỏi đáp thông minh hành chính công",
+  tracuu:"Tra cứu & Tìm kiếm văn bản pháp luật",
+  soanthao:"Soạn thảo văn bản hành chính tự động",
+  ocr:"Khai thác tài liệu — OCR & Dịch thuật đa ngôn ngữ",
+  phantich:"Phân tích & Tổng hợp — Agent Tham mưu AI",
+  ketnoi:"Kết nối hệ thống vệ tinh — Tích hợp liên thông",
+  giaoviec:"Giao việc thông minh — Phân công AI",
+  phanquyen:"Quản trị dữ liệu & Phân quyền thông minh (RBAC)"
+};
+const INITIAL_ASSIGNMENT_MESSAGE='Chọn văn bản .pdf hoặc .docx, sau đó bấm <b>AI Phân công tự động</b>';
+const MODEL_PROVIDER_LABELS={openai:"OpenAI GPT",gemini:"Gemini",qwen:"Qwen3"};
+const DEFAULT_SETTINGS={provider:"openai"};
+const SETTINGS_STORAGE_KEY="foxai_model_settings";
+const LEGACY_SETTINGS_STORAGE_KEY="foxai_assignment_settings";
+const LEGACY_PROVIDER_STORAGE_KEY="foxai_assignment_provider";
+function assignmentListHeader(title){
+  return `<div class="section-divider">${title}</div>`;
+}
+function nav(id,btn){
+  saveCurrentAssignmentDraft();
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+  document.getElementById("v-"+id).classList.add("active");
+  btn.classList.add("active");
+  document.getElementById("ptitle").textContent=TITLES[id];
+}
+function switchPanelTab(btn,contentId){
+  const panel=btn.closest(".panel");
+  panel.querySelectorAll(".ptab").forEach(t=>t.classList.remove("active"));
+  panel.querySelectorAll(".ptab-content").forEach(c=>c.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(contentId).classList.add("active");
+}
+function fmt(cmd){document.execCommand(cmd,false,null);document.getElementById("doc-body").focus();}
+function clearFmt(){document.execCommand("removeFormat",false,null);}
+function docUndo(){document.execCommand("undo",false,null);}
+function docRedo(){document.execCommand("redo",false,null);}
+function updateWC(){
+  const el=document.getElementById("doc-body");
+  if(!el)return;
+  const txt=(el.innerText||"").trim();
+  const wc=txt?txt.split(/\s+/).length:0;
+  const el2=document.getElementById("wc");
+  if(el2)el2.textContent=wc+" từ";
+}
+function handleKey(e){
+  if(e.key==="Tab"){e.preventDefault();document.execCommand("insertHTML",false,"&nbsp;&nbsp;&nbsp;&nbsp;");}
+}
+function saveDoc(){
+  const t=document.getElementById("save-toast");
+  if(!t)return;
+  t.style.display="inline";
+  setTimeout(()=>{t.style.display="none";},2000);
+}
+let assignmentData=null;
+const assignmentDataBySource={
+  "src-ocr":null,
+  "src-manual":null,
+  "src-sys":null
+};
+const assignmentDraftBySource={
+  "src-ocr":{},
+  "src-manual":{output_name:""},
+  "src-sys":{}
+};
+let staffData=null;
+let selectedStaffDepartmentId="all";
+let currentAssignSource="src-ocr";
+let selectedOcrFile=null;
+let editingAssignmentIndex=null;
+let pendingAssignmentDraft=null;
+let activeSettings=loadSettings();
+let draftSettings={...activeSettings};
+let knowledgeDocumentCount=0;
+let knowledgeChatHistory=[];
+function safeText(value){return value===undefined||value===null||value===""?"Chưa có dữ liệu":String(value);}
+function esc(value){
+  return safeText(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function escAttr(value){
+  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function selectedModelProvider(settings=activeSettings){
+  return normalizeSettings(settings).provider;
+}
+function activeModelRequestFields(){
+  const provider=selectedModelProvider();
+  return provider?{provider}:{};
+}
+function appendActiveModelFields(form){
+  const {provider}=activeModelRequestFields();
+  if(provider)form.append("provider",provider);
+}
+function updateGlobalSettingsButton(){
+  const btn=document.getElementById("global-settings-btn");
+  if(!btn)return;
+  const label=MODEL_PROVIDER_LABELS[selectedModelProvider()]||MODEL_PROVIDER_LABELS[DEFAULT_SETTINGS.provider];
+  btn.title=`Mô hình AI: ${label}`;
+  btn.setAttribute("aria-label",`Mô hình AI: ${label}`);
+}
+function displayErrorMessage(err){
+  const message=String(err&&err.message?err.message:err||"").trim();
+  if(selectedModelProvider()==="qwen"&&message.toLowerCase()==="connection error."){
+    return "Cannot connect to the configured Qwen3 endpoint. Check QWEN3_BASE_URL in .env, make sure the OpenAI-compatible Qwen server is running, and verify the host/port is reachable.";
+  }
+  return message;
+}
+function openKnowledgeUpload(){
+  const modal=document.getElementById("knowledge-upload-modal");
+  const status=document.getElementById("knowledge-upload-status");
+  if(status)status.textContent="";
+  loadKnowledgeSummary();
+  if(modal)modal.classList.add("open");
+}
+function closeKnowledgeUpload(event){
+  if(event&&event.target&&event.target.id!=="knowledge-upload-modal")return;
+  const modal=document.getElementById("knowledge-upload-modal");
+  if(modal)modal.classList.remove("open");
+}
+async function uploadKnowledgeDocument(){
+  const fileInput=document.getElementById("knowledge-file-input");
+  const titleInput=document.getElementById("knowledge-title-input");
+  const replaceInput=document.getElementById("knowledge-replace-input");
+  const status=document.getElementById("knowledge-upload-status");
+  const btn=document.getElementById("knowledge-upload-btn");
+  const file=fileInput&&fileInput.files&&fileInput.files.length?fileInput.files[0]:null;
+  if(!file){
+    if(status)status.textContent="Vui lòng chọn tài liệu.";
+    return;
+  }
+  const form=new FormData();
+  form.append("file",file);
+  form.append("title",titleInput?titleInput.value:"");
+  form.append("replace_existing",replaceInput&&replaceInput.checked?"true":"false");
+  if(btn){btn.disabled=true;btn.textContent="Đang thêm...";}
+  if(status)status.textContent="Đang tải tài liệu...";
+  try{
+    const response=await fetch("/api/knowledge/upload",{method:"POST",body:form});
+    const data=await response.json();
+    if(!response.ok||data.error)throw new Error(data.error||"Upload failed");
+    if(data.document_count!==undefined)renderKnowledgeDocumentCount(data.document_count);
+    else loadKnowledgeSummary();
+    if(status)status.innerHTML=`Đã thêm <b>${esc(data.file_name)}</b> vào kho tri thức (${esc(data.chunk_count)} đoạn). Hiện có <b>${esc(knowledgeDocumentCount)}</b> tài liệu.`;
+    if(fileInput)fileInput.value="";
+    if(titleInput)titleInput.value="";
+    if(replaceInput)replaceInput.checked=false;
+  }catch(err){
+    if(status)status.textContent=err.message||"Không thể thêm tài liệu.";
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent="Thêm vào kho tri thức";}
+  }
+}
+function renderKnowledgeDocumentCount(count){
+  const normalized=Number.isFinite(Number(count))?Number(count):0;
+  knowledgeDocumentCount=normalized;
+  const badge=document.getElementById("knowledge-doc-count");
+  if(badge)badge.textContent=`${normalized} tài liệu`;
+  const summary=document.getElementById("knowledge-doc-summary");
+  if(summary)summary.textContent=`Hiện có ${normalized} tài liệu trong kho tri thức.`;
+}
+async function loadKnowledgeSummary(){
+  try{
+    const response=await fetch("/api/knowledge/summary");
+    if(!response.ok)return;
+    const data=await response.json();
+    if(data.document_count!==undefined)renderKnowledgeDocumentCount(data.document_count);
+  }catch(err){}
+}
+function appendKnowledgeMessage(kind,html){
+  const list=document.getElementById("knowledge-chat-messages");
+  if(!list)return null;
+  const row=document.createElement("div");
+  row.className=kind==="user"?"msg user":"msg";
+  const avatar=document.createElement("div");
+  avatar.className=kind==="user"?"msg-avatar user":"msg-avatar ai";
+  avatar.textContent=kind==="user"?"NT":"AI";
+  const bubble=document.createElement("div");
+  bubble.className=kind==="user"?"bubble user":"bubble ai";
+  bubble.innerHTML=html;
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+  list.appendChild(row);
+  list.scrollTop=list.scrollHeight;
+  return row;
+}
+function sourceHtml(source){
+  const page=source.page===undefined||source.page===null||source.page===""?"":`<span class="cite-page">Trang ${esc(source.page)}</span>`;
+  return `<div class="cite-box"><span class="cite-tag">Nguồn</span><span class="cite-file">${esc(source.file_name)}</span>${page}</div>`;
+}
+function sourcesDropdownHtml(sources){
+  if(!sources.length)return "";
+  const label=sources.length===1?"1 nguồn":`${sources.length} nguồn`;
+  return `<details class="cite-dropdown"><summary>${label}</summary><div class="cite-list">${sources.map(sourceHtml).join("")}</div></details>`;
+}
+function mdInline(text){
+  return esc(text)
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g,"$1<em>$2</em>")
+    .replace(/`([^`]+)`/g,"<code>$1</code>");
+}
+function renderMarkdown(text){
+  const lines=String(text||"").replace(/\r\n/g,"\n").split("\n");
+  const orderedRe=/^(\s*)(\d+)\.\s+(.*)$/;
+  const bulletRe=/^(\s*)[-*+]\s+(.*)$/;
+  const isBlank=s=>/^\s*$/.test(s);
+  let i=0;
+  function peekNonBlank(){
+    let j=i;
+    while(j<lines.length&&isBlank(lines[j]))j++;
+    return j;
+  }
+  function parseList(baseIndent,ordered){
+    const items=[];
+    while(true){
+      const j=peekNonBlank();
+      if(j>=lines.length)break;
+      const m=ordered?lines[j].match(orderedRe):lines[j].match(bulletRe);
+      if(!m||m[1].length!==baseIndent)break;
+      i=j+1;
+      let html=mdInline(ordered?m[3]:m[2]);
+      while(true){
+        const k=peekNonBlank();
+        if(k>=lines.length)break;
+        const om=lines[k].match(orderedRe);
+        const bm=lines[k].match(bulletRe);
+        if(om&&om[1].length>baseIndent){
+          i=k;
+          html+=parseList(om[1].length,true);
+        }else if(bm&&bm[1].length>baseIndent){
+          i=k;
+          html+=parseList(bm[1].length,false);
+        }else break;
+      }
+      items.push(`<li>${html}</li>`);
+    }
+    const tag=ordered?"ol":"ul";
+    return `<${tag}>${items.join("")}</${tag}>`;
+  }
+  const out=[];
+  while(i<lines.length){
+    if(isBlank(lines[i])){i++;continue;}
+    const om=lines[i].match(orderedRe);
+    if(om){out.push(parseList(om[1].length,true));continue;}
+    const bm=lines[i].match(bulletRe);
+    if(bm){out.push(parseList(bm[1].length,false));continue;}
+    const para=[];
+    while(i<lines.length&&!isBlank(lines[i])&&!orderedRe.test(lines[i])&&!bulletRe.test(lines[i])){
+      para.push(lines[i].trim());
+      i++;
+    }
+    out.push(`<p>${mdInline(para.join(" "))}</p>`);
+  }
+  return out.join("");
+}
+function knowledgeAnswerHtml(data){
+  const answer=data.answer||"Kho tri thức chưa có đủ thông tin để trả lời câu hỏi này.";
+  const sources=Array.isArray(data.sources)?data.sources:[];
+  return renderMarkdown(answer)+sourcesDropdownHtml(sources);
+}
+function rememberKnowledgeTurn(role,content){
+  const normalized=String(content||"").trim();
+  if(!normalized)return;
+  knowledgeChatHistory.push({role,content:normalized.slice(0,2000)});
+  if(knowledgeChatHistory.length>10)knowledgeChatHistory=knowledgeChatHistory.slice(-10);
+}
+function knowledgeAnswerPlainText(data){
+  return String(data&&data.answer?data.answer:"").trim();
+}
+function handleKnowledgeQuestionKey(event){
+  if(event.key==="Enter"){
+    event.preventDefault();
+    askKnowledgeQuestion();
+  }
+}
+async function askKnowledgeQuestion(){
+  const input=document.getElementById("knowledge-question-input");
+  const btn=document.getElementById("knowledge-send-btn");
+  const question=(input&&input.value?input.value:"").trim();
+  if(!question)return;
+  const history=knowledgeChatHistory.slice(-8);
+  appendKnowledgeMessage("user",esc(question));
+  rememberKnowledgeTurn("user",question);
+  input.value="";
+  const loading=appendKnowledgeMessage("ai","Đang tra cứu kho tri thức...");
+  if(btn)btn.disabled=true;
+  try{
+    const response=await fetch("/api/knowledge/query",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({question,history,...activeModelRequestFields()}),
+    });
+    const data=await response.json();
+    if(!response.ok||data.error)throw new Error(data.error||"Query failed");
+    const bubble=loading?loading.querySelector(".bubble"):null;
+    if(bubble)bubble.innerHTML=knowledgeAnswerHtml(data);
+    rememberKnowledgeTurn("assistant",knowledgeAnswerPlainText(data));
+  }catch(err){
+    const bubble=loading?loading.querySelector(".bubble"):null;
+    if(bubble)bubble.innerHTML=esc(displayErrorMessage(err)||"Không thể tra cứu kho tri thức.");
+  }finally{
+    if(btn)btn.disabled=false;
+    if(input)input.focus();
+  }
+}
+function firstItem(items){
+  return Array.isArray(items)&&items.length?items[0]:"";
+}
+function personInitials(name){
+  const words=safeText(name).split(/\s+/).filter(Boolean);
+  if(!words.length||words[0]==="Chưa")return "--";
+  return words.slice(-2).map(w=>w[0]).join("").toUpperCase();
+}
+function peopleForDepartment(data, departmentId){
+  return (data.people||[]).filter(person=>person.department_id===departmentId);
+}
+function departmentsForAssignmentData(data){
+  const byId=new Map();
+  const profileDepartments=(data.departments&&data.departments.length)?data.departments:(data.department_profiles||[]);
+  const addDepartment=dept=>{
+    if(!dept||!dept.department_id)return;
+    byId.set(dept.department_id,{
+      department_id:dept.department_id,
+      department_name:dept.department_name||dept.department_id
+    });
+  };
+  profileDepartments.forEach(addDepartment);
+  (data.final_assignments||[]).forEach(assignment=>addDepartment(assignment.assigned_department));
+  (data.people||[]).forEach(person=>addDepartment({
+    department_id:person.department_id,
+    department_name:person.department_name
+  }));
+  return Array.from(byId.values());
+}
+function priorityText(assignment, subtask){
+  return subtask.priority||subtask.priority_label||subtask.urgency||assignment.priority||assignment.priority_label||assignment.urgency||"";
+}
+function priorityClass(priority){
+  const text=safeText(priority).toLowerCase();
+  if(text.includes("khẩn")||text.includes("cao")||text.includes("high")||text.includes("urgent"))return "pri-high";
+  if(text.includes("thấp")||text.includes("low"))return "pri-low";
+  return "pri-med";
+}
+function priorityOptions(selectedPriority){
+  const priorities=["","Khẩn","Cao","Bình thường","Thấp"];
+  return priorities.map(priority=>{
+    const selected=priority===selectedPriority?" selected":"";
+    return `<option value="${escAttr(priority)}"${selected}>${esc(priority||"Chưa chọn")}</option>`;
+  }).join("");
+}
+function departmentOptions(departments, suggestedDepartmentId, selectedDepartmentId){
+  if(!departments.length)return '<option value="">Chưa có dữ liệu</option>';
+  const selectedId=selectedDepartmentId||suggestedDepartmentId;
+  const sorted=[...departments].sort((a,b)=>{
+    if(a.department_id===suggestedDepartmentId)return -1;
+    if(b.department_id===suggestedDepartmentId)return 1;
+    return a.department_name.localeCompare(b.department_name,"vi");
+  });
+  return sorted.map(department=>{
+    const isSuggested=department.department_id===suggestedDepartmentId;
+    const selected=department.department_id===selectedId?" selected":"";
+    const label=`🏢 ${department.department_name}${isSuggested?" (AI đề xuất)":""}`;
+    return `<option value="${esc(department.department_id)}"${selected}>${esc(label)}</option>`;
+  }).join("");
+}
+function assigneeOptions(people, suggestedPersonId, selectedPersonId){
+  if(!people.length)return '<option value="">Chưa có dữ liệu</option>';
+  const selectedId=selectedPersonId||suggestedPersonId;
+  return people.map(person=>{
+    const isSuggested=suggestedPersonId&&person.person_id===suggestedPersonId;
+    const selected=person.person_id===selectedId?" selected":"";
+    const label=`👤 ${person.person_name}${person.role?` · ${person.role}`:""}${isSuggested?" (AI đề xuất)":""}`;
+    return `<option value="${esc(person.person_id)}"${selected}>${esc(label)}</option>`;
+  }).join("");
+}
+function simpleAssigneeOptions(people, selectedPersonId){
+  if(!people.length)return '<option value="">Chưa có dữ liệu</option>';
+  return people.map(person=>{
+    const selected=person.person_id===selectedPersonId?" selected":"";
+    const label=`👤 ${person.person_name}${person.role?` · ${person.role}`:""}`;
+    return `<option value="${escAttr(person.person_id)}"${selected}>${esc(label)}</option>`;
+  }).join("");
+}
+function personById(data, personId){
+  return (data.people||[]).find(person=>person.person_id===personId)||null;
+}
+function firstPersonForDepartment(data, departmentId){
+  return peopleForDepartment(data,departmentId)[0]||null;
+}
+function personForSelect(data, personId){
+  const person=personById(data,personId);
+  if(!person)return {person_id:"",person_name:"",role:""};
+  return {person_id:person.person_id,person_name:person.person_name,role:person.role||""};
+}
+function activeAssignmentData(){
+  return assignmentDataBySource[currentAssignSource]||null;
+}
+function setAssignmentDataForSource(sourceId,data){
+  assignmentDataBySource[sourceId]=data||null;
+  if(sourceId===currentAssignSource)assignmentData=assignmentDataBySource[sourceId];
+  return assignmentDataBySource[sourceId];
+}
+function setActiveAssignmentData(data){
+  return setAssignmentDataForSource(currentAssignSource,data);
+}
+function sourceFileForCurrentAssignment(){
+  if(currentAssignSource==="src-ocr")return selectedOcrFile?selectedOcrFile.name:"Từ tài liệu OCR";
+  if(currentAssignSource==="src-manual")return manualOutputNameValue()||"Nhập thủ công";
+  return "Từ hệ thống tích hợp";
+}
+function manualOutputNameValue(){
+  const input=document.getElementById("manual-output-name");
+  return input?(input.value||"").trim():"";
+}
+function syncManualOutputName(){
+  const error=document.getElementById("manual-output-error");
+  if(error)error.style.display="none";
+  const outputName=manualOutputNameValue();
+  assignmentDraftBySource["src-manual"].output_name=outputName;
+  const data=assignmentDataBySource["src-manual"];
+  if(!data)return;
+  data.output_name=outputName;
+  data.source_file=outputName||"Nhập thủ công";
+  if(currentAssignSource==="src-manual")assignmentData=data;
+}
+function restoreManualOutputName(){
+  const input=document.getElementById("manual-output-name");
+  if(!input)return;
+  const data=assignmentDataBySource["src-manual"];
+  const draft=assignmentDraftBySource["src-manual"];
+  input.value=(data&&data.output_name)||draft.output_name||"";
+}
+function saveCurrentAssignmentDraft(){
+  if(currentAssignSource==="src-manual")syncManualOutputName();
+  if(assignmentData&&(editingAssignmentIndex!==null||pendingAssignmentDraft))saveEditorFields();
+  if(assignmentData)setActiveAssignmentData(assignmentData);
+}
+function createAssignmentDataForCurrentSource(){
+  const outputName=currentAssignSource==="src-manual"?manualOutputNameValue():"";
+  return {
+    document_id:`${currentAssignSource.replace("src-","")}_${Date.now()}`,
+    document_summary:"",
+    source_file:outputName||sourceFileForCurrentAssignment(),
+    output_name:outputName,
+    model:currentAssignSource==="src-manual"?"Manual":"",
+    extracted_tasks:[],
+    department_assignments:[],
+    final_assignments:[],
+    logs:[],
+    departments:(staffData&&staffData.departments)||[],
+    people:(staffData&&staffData.people)||[],
+    total_people:(staffData&&staffData.total_people)||0
+  };
+}
+function createEmptySubtask(assignment){
+  const departmentId=(assignment.assigned_department||{}).department_id;
+  const index=(assignment.subtasks||[]).length+1;
+  const firstPerson=firstPersonForDepartment(assignmentData||{},departmentId);
+  return {
+    subtask_id:`${assignment.task_id||"task"}_subtask_${String(index).padStart(3,"0")}`,
+    subtask_name:"Đầu việc nhỏ mới",
+    subtask_description:"",
+    priority:assignment.priority||"",
+    is_manual:true,
+    assigned_person:firstPerson
+      ?{person_id:firstPerson.person_id,person_name:firstPerson.person_name,role:firstPerson.role||""}
+      :{person_id:"",person_name:"",role:""}
+  };
+}
+function createEmptyAssignment(){
+  const departments=departmentsForAssignmentData(assignmentData||{});
+  const dept=departments[0]||{department_id:"",department_name:""};
+  return {
+    task_id:`manual_${Date.now()}`,
+    task_name:"Đầu việc mới",
+    task_description:"",
+    priority:"",
+    is_manual:true,
+    assigned_department:{department_id:dept.department_id,department_name:dept.department_name},
+    department_reason:"",
+    subtasks:[]
+  };
+}
+function ensureAssignmentData(){
+  assignmentData=activeAssignmentData();
+  if(!assignmentData){
+    assignmentData=setActiveAssignmentData(createAssignmentDataForCurrentSource());
+  }
+  if(currentAssignSource==="src-manual")syncManualOutputName();
+  assignmentData.source_file=assignmentData.source_file||sourceFileForCurrentAssignment();
+  assignmentData.final_assignments=assignmentData.final_assignments||[];
+  if((!assignmentData.departments||!assignmentData.departments.length)&&staffData&&staffData.departments){
+    assignmentData.departments=staffData.departments;
+  }
+  if((!assignmentData.people||!assignmentData.people.length)&&staffData&&staffData.people){
+    assignmentData.people=staffData.people;
+    assignmentData.total_people=staffData.total_people;
+  }
+  return assignmentData;
+}
+function addManualAssignment(){
+  ensureAssignmentData();
+  pendingAssignmentDraft=createEmptyAssignment();
+  pendingAssignmentDraft.subtasks=[createEmptySubtask(pendingAssignmentDraft)];
+  editingAssignmentIndex=null;
+  renderAssignmentEditor();
+  const modal=document.getElementById("assignment-edit-modal");
+  if(modal)modal.classList.add("open");
+}
+function staffDepartmentOptions(departments){
+  return [
+    '<option value="all">Tất cả</option>',
+    ...departments.map(department=>{
+      const selected=department.department_id===selectedStaffDepartmentId?" selected":"";
+      return `<option value="${escAttr(department.department_id)}"${selected}>${esc(department.department_name)}</option>`;
+    })
+  ].join("");
+}
+function renderAssignmentMessage(message){
+  const target=document.getElementById("assignment-list");
+  if(!target)return;
+  target.style.pointerEvents="";
+  target.style.opacity="";
+  target.removeAttribute("aria-busy");
+  target.innerHTML=`${assignmentListHeader("Danh sách công việc cần phân công")}<div class="task-row"><div style="font-size:12px;color:var(--text-secondary);line-height:1.6">${message}</div></div>`;
+}
+function renderAssignmentLoading(fileName){
+  const target=document.getElementById("assignment-list");
+  if(!target)return;
+  target.style.pointerEvents="none";
+  target.style.opacity=".72";
+  target.setAttribute("aria-busy","true");
+  target.innerHTML=`
+    ${assignmentListHeader("Danh sách công việc cần phân công")}
+    <div class="task-row">
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-secondary);line-height:1.6">
+        <div class="assign-spinner"></div>
+        <div>Đang phân tích và phân công <b>${esc(fileName)}<b>...</div>
+      </div>
+    </div>`;
+}
+function renderAssignments(data){
+  const target=document.getElementById("assignment-list");
+  const assignments=data.final_assignments||[];
+  if(!target)return;
+  setActiveAssignmentData(data);
+  target.style.pointerEvents="";
+  target.style.opacity="";
+  target.removeAttribute("aria-busy");
+  if(!assignments.length){
+    renderAssignmentMessage('Bấm <b>+ Thêm đầu việc</b> để nhập thủ công.');
+    return;
+  }
+  const subtaskCount=assignments.reduce((total,assignment)=>total+(assignment.subtasks||[]).length,0);
+  const departments=departmentsForAssignmentData(data);
+  let html=assignmentListHeader(`Danh sách công việc cần phân công (${subtaskCount} việc tổng cộng)`);
+  assignments.forEach((assignment,assignmentIndex)=>{
+    const dept=assignment.assigned_department||{};
+    if(!assignment.is_manual&&!Object.prototype.hasOwnProperty.call(assignment,"ai_department_id")){
+      assignment.ai_department_id=dept.department_id||"";
+    }
+    const subtasks=assignment.subtasks||[];
+    const departmentPeople=peopleForDepartment(data,dept.department_id);
+    const aiDepartmentId=assignment.is_manual?"":(assignment.ai_department_id||dept.department_id);
+    const taskNote=assignment.task_description||assignment.note||"";
+    const taskNoteHtml=taskNote?`<div style="font-size:11px;color:var(--text-secondary);line-height:1.5;margin-top:6px">${esc(taskNote)}</div>`:"";
+    html+=`
+      <div class="department-task-box" data-assignment-index="${assignmentIndex}">
+        <div style="display:flex;flex-direction:column;align-items:stretch;gap:10px">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-primary);line-height:1.4">${esc(assignment.task_name)}</div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px">
+              <button class="btn-outline secondary task-edit-btn" onclick="openAssignmentEditor(${assignmentIndex})">Chỉnh sửa</button>
+              <span style="font-size:11px;color:var(--text-secondary)">📄 Nguồn: ${esc(data.source_file)}</span>
+            </div>
+            ${taskNoteHtml}
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:11px;color:var(--text-secondary)">Bộ phận:</span>
+            <select class="department-select" data-assignment-index="${assignmentIndex}" data-ai-department-id="${escAttr(aiDepartmentId)}" onchange="updateDepartmentAssignment(this)">
+              ${departmentOptions(departments,aiDepartmentId,dept.department_id)}
+            </select>
+            <span class="department-warning">Tự chọn</span>
+          </div>
+        </div>`;
+    subtasks.forEach((subtask,subtaskIndex)=>{
+      const person=subtask.assigned_person||{};
+      if(!subtask.is_manual&&!Object.prototype.hasOwnProperty.call(subtask,"ai_person_id")){
+        subtask.ai_person_id=person.person_id||"";
+      }
+      const aiPersonId=subtask.is_manual?"":(subtask.ai_person_id||person.person_id);
+      const priority=priorityText(assignment,subtask);
+      const subtaskDescription=subtask.subtask_description||subtask.description||"";
+      const subtaskDescriptionHtml=subtaskDescription?`
+            <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px">
+              ${esc(subtaskDescription)}
+            </div>`:"";
+      html+=`
+      <div class="subtask-row">
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">
+              <span class="priority-badge ${priorityClass(priority)}">${esc(priority)}</span>
+              <span style="font-size:12px;font-weight:600;color:var(--text-primary)">${esc(subtask.subtask_name)}</span>
+            </div>
+            ${subtaskDescriptionHtml}
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:nowrap">
+              <span style="font-size:11px;color:var(--text-secondary);flex-shrink:0">Phân công cho:</span>
+              <select class="assignee-select" data-assignment-index="${assignmentIndex}" data-subtask-index="${subtaskIndex}" data-ai-person-id="${escAttr(aiPersonId)}" data-original-ai-person-id="${escAttr(aiPersonId)}" onchange="updateAssigneeWarning(this)">
+                ${assigneeOptions(departmentPeople,aiPersonId,person.person_id)}
+              </select>
+              <span class="assignee-warning">Tự chọn</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+  target.innerHTML=html;
+}
+function updateDepartmentAssignment(select){
+  const box=select.closest(".department-task-box");
+  if(!box)return;
+  const assignmentIndex=Number(select.dataset.assignmentIndex);
+  const assignment=(assignmentData&&assignmentData.final_assignments||[])[assignmentIndex];
+  const warning=box.querySelector(".department-warning");
+  if(warning)warning.style.display=select.value!==select.dataset.aiDepartmentId?"inline-block":"none";
+  const people=peopleForDepartment(assignmentData||{},select.value);
+  const isAiDepartment=select.value===select.dataset.aiDepartmentId;
+  const selectedDepartment=departmentsForAssignmentData(assignmentData||{}).find(department=>department.department_id===select.value);
+  if(assignment&&selectedDepartment){
+    assignment.assigned_department={department_id:selectedDepartment.department_id,department_name:selectedDepartment.department_name};
+  }
+  box.querySelectorAll(".assignee-select").forEach(assigneeSelect=>{
+    const aiPersonId=isAiDepartment?assigneeSelect.dataset.originalAiPersonId:"";
+    const selectedPersonId=aiPersonId||((people[0]||{}).person_id||"");
+    assigneeSelect.dataset.aiPersonId=aiPersonId;
+    assigneeSelect.innerHTML=assigneeOptions(people,aiPersonId,selectedPersonId);
+    assigneeSelect.value=selectedPersonId;
+    const subtask=(assignment&&assignment.subtasks||[])[Number(assigneeSelect.dataset.subtaskIndex)];
+    if(subtask)subtask.assigned_person=personForSelect(assignmentData||{},selectedPersonId);
+    updateAssigneeWarning(assigneeSelect);
+  });
+}
+function updateAssigneeWarning(select){
+  const row=select.closest(".subtask-row")||select.closest(".task-row");
+  const warning=row?row.querySelector(".assignee-warning"):null;
+  const assignment=(assignmentData&&assignmentData.final_assignments||[])[Number(select.dataset.assignmentIndex)];
+  const subtask=(assignment&&assignment.subtasks||[])[Number(select.dataset.subtaskIndex)];
+  if(subtask)subtask.assigned_person=personForSelect(assignmentData||{},select.value);
+  if(warning)warning.style.display=select.value!==select.dataset.aiPersonId?"inline-block":"none";
+}
+function openAssignmentEditor(index){
+  saveCurrentAssignmentDraft();
+  pendingAssignmentDraft=null;
+  editingAssignmentIndex=index;
+  renderAssignmentEditor();
+  const modal=document.getElementById("assignment-edit-modal");
+  if(modal)modal.classList.add("open");
+}
+function closeAssignmentEditor(event){
+  if(event&&event.target&&event.target.id!=="assignment-edit-modal")return;
+  if(!pendingAssignmentDraft&&editingAssignmentIndex!==null)saveEditorFields();
+  const modal=document.getElementById("assignment-edit-modal");
+  if(modal)modal.classList.remove("open");
+  editingAssignmentIndex=null;
+  pendingAssignmentDraft=null;
+}
+function currentEditorAssignment(){
+  if(pendingAssignmentDraft)return pendingAssignmentDraft;
+  if(editingAssignmentIndex===null)return null;
+  return (assignmentData&&assignmentData.final_assignments||[])[editingAssignmentIndex]||null;
+}
+function renderAssignmentEditor(){
+  const body=document.getElementById("assignment-edit-body");
+  const assignment=currentEditorAssignment();
+  if(!body||!assignment)return;
+  const isNew=Boolean(pendingAssignmentDraft);
+  const title=document.getElementById("assignment-edit-title");
+  const subtitle=document.getElementById("assignment-edit-subtitle");
+  const deleteBtn=document.getElementById("delete-assignment-btn");
+  if(title)title.textContent=isNew?"Thêm đầu việc":"Chỉnh sửa đầu việc";
+  if(subtitle)subtitle.textContent=isNew?"Điền thông tin rồi bấm Lưu chỉnh sửa để thêm vào danh sách.":"Cập nhật tên, ghi chú và các đầu việc nhỏ.";
+  if(deleteBtn)deleteBtn.textContent=isNew?"Huỷ bản nháp":"Xoá đầu việc to";
+  const subtasks=assignment.subtasks||[];
+  const departmentPeople=peopleForDepartment(assignmentData||{},(assignment.assigned_department||{}).department_id);
+  body.innerHTML=`
+    <div class="form-group" style="margin-bottom:10px">
+      <div class="form-label">Tên đầu việc to</div>
+      <input id="edit-task-name" class="form-input" type="text" value="${escAttr(assignment.task_name)}">
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <div class="form-label">Ghi chú đầu việc to</div>
+      <textarea id="edit-task-note" class="form-input">${escAttr(assignment.task_description||assignment.note||"")}</textarea>
+    </div>
+    <div style="font-size:11px;font-weight:700;color:var(--blue-dark);text-transform:uppercase;letter-spacing:.4px;margin:12px 0 6px">Đầu việc nhỏ</div>
+    ${subtasks.map((subtask,index)=>`
+      <div class="edit-subtask-card" data-edit-subtask-index="${index}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <div style="font-size:12px;font-weight:600;color:var(--text-primary)">Đầu việc nhỏ ${index+1}</div>
+          <button class="btn-outline danger" onclick="deleteEditorSubtask(${index})" style="font-size:11px">Xoá</button>
+        </div>
+        <div class="form-group" style="margin-bottom:8px">
+          <div class="form-label">Tên đầu việc nhỏ</div>
+          <input class="form-input edit-subtask-name" type="text" value="${escAttr(subtask.subtask_name)}">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <div class="form-label">Mức độ ưu tiên</div>
+            <select class="form-select edit-subtask-priority">
+              ${priorityOptions(priorityText(assignment,subtask))}
+            </select>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Phân công cho</div>
+            <select class="form-select edit-subtask-person">
+              ${simpleAssigneeOptions(departmentPeople,(subtask.assigned_person||{}).person_id)}
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="form-label">Ghi chú đầu việc nhỏ</div>
+          <textarea class="form-input edit-subtask-note">${escAttr(subtask.subtask_description||subtask.description||"")}</textarea>
+        </div>
+      </div>
+    `).join("")}
+    ${subtasks.length?"":'<div class="edit-subtask-card"><div style="font-size:11px;color:var(--text-secondary);line-height:1.6">Chưa có đầu việc nhỏ.</div></div>'}`;
+}
+function saveEditorFields(){
+  const assignment=currentEditorAssignment();
+  if(!assignment)return;
+  const nameInput=document.getElementById("edit-task-name");
+  const noteInput=document.getElementById("edit-task-note");
+  assignment.task_name=(nameInput&&nameInput.value.trim())||"Chưa đặt tên đầu việc";
+  assignment.task_description=(noteInput&&noteInput.value.trim())||"";
+  document.querySelectorAll(".edit-subtask-card[data-edit-subtask-index]").forEach(card=>{
+    const index=Number(card.dataset.editSubtaskIndex);
+    const subtask=(assignment.subtasks||[])[index];
+    if(!subtask)return;
+    const subtaskName=card.querySelector(".edit-subtask-name");
+    const subtaskNote=card.querySelector(".edit-subtask-note");
+    const subtaskPriority=card.querySelector(".edit-subtask-priority");
+    const subtaskPerson=card.querySelector(".edit-subtask-person");
+    subtask.subtask_name=(subtaskName&&subtaskName.value.trim())||"Chưa đặt tên đầu việc nhỏ";
+    subtask.subtask_description=(subtaskNote&&subtaskNote.value.trim())||"";
+    subtask.priority=(subtaskPriority&&subtaskPriority.value)||"";
+    subtask.assigned_person=personForSelect(assignmentData||{},(subtaskPerson&&subtaskPerson.value)||"");
+  });
+}
+function saveAssignmentEditor(){
+  const isNew=Boolean(pendingAssignmentDraft);
+  saveEditorFields();
+  if(isNew){
+    ensureAssignmentData();
+    assignmentData.final_assignments.push(pendingAssignmentDraft);
+    editingAssignmentIndex=assignmentData.final_assignments.length-1;
+    pendingAssignmentDraft=null;
+  }
+  renderAssignments(assignmentData);
+  renderStaff(assignmentData);
+  closeAssignmentEditor();
+}
+function addSubtaskFromEditor(){
+  const assignment=currentEditorAssignment();
+  if(!assignment)return;
+  saveEditorFields();
+  assignment.subtasks=assignment.subtasks||[];
+  assignment.subtasks.push(createEmptySubtask(assignment));
+  if(!pendingAssignmentDraft)renderAssignments(assignmentData);
+  renderAssignmentEditor();
+}
+function deleteCurrentAssignment(){
+  if(pendingAssignmentDraft){
+    closeAssignmentEditor();
+    return;
+  }
+  if(!assignmentData||editingAssignmentIndex===null)return;
+  assignmentData.final_assignments.splice(editingAssignmentIndex,1);
+  renderAssignments(assignmentData);
+  editingAssignmentIndex=null;
+  closeAssignmentEditor();
+}
+function deleteEditorSubtask(index){
+  const assignment=currentEditorAssignment();
+  if(!assignment)return;
+  saveEditorFields();
+  assignment.subtasks.splice(index,1);
+  if(!pendingAssignmentDraft)renderAssignments(assignmentData);
+  renderAssignmentEditor();
+}
+function renderStaffDepartmentFilter(data){
+  const filter=document.getElementById("staff-department-filter");
+  if(!filter)return;
+  const departments=departmentsForAssignmentData(data);
+  const hasSelected=selectedStaffDepartmentId==="all"||departments.some(department=>department.department_id===selectedStaffDepartmentId);
+  if(!hasSelected)selectedStaffDepartmentId="all";
+  filter.innerHTML=staffDepartmentOptions(departments);
+  filter.value=selectedStaffDepartmentId;
+}
+function onStaffDepartmentChange(select){
+  selectedStaffDepartmentId=select.value;
+  if(staffData)renderStaff(staffData);
+}
+function renderStaff(data){
+  const target=document.getElementById("staff-list");
+  if(!target)return;
+  staffData=data;
+  renderStaffDepartmentFilter(data);
+  const people=data.people||[];
+  if(!people.length){
+    target.innerHTML='<div class="nv-card"><div style="font-size:11px;color:var(--text-secondary);line-height:1.6">Chưa có dữ liệu nhân sự.</div></div>';
+    return;
+  }
+  const visiblePeople=selectedStaffDepartmentId==="all"?people:people.filter(person=>person.department_id===selectedStaffDepartmentId);
+  if(!visiblePeople.length){
+    target.innerHTML='<div class="nv-card"><div style="font-size:11px;color:var(--text-secondary);line-height:1.6">Không có nhân sự trong bộ phận này.</div></div>';
+    return;
+  }
+  target.innerHTML=visiblePeople.map(person=>{
+    return `
+    <div class="nv-card" onclick="selectStaff(this)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="nv-avatar" style="background:linear-gradient(135deg,#185fa5,#2d7ecf);color:#fff">${esc(personInitials(person.person_name))}</div>
+        <div style="flex:1">
+          <div class="nv-name">${esc(person.person_name)}</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-bottom:8px;line-height:1.6">
+        <b>Vai trò:</b> ${esc(person.role)}<br>
+        <b>Bộ phận:</b> ${esc(person.department_name)}
+      </div>
+    </div>
+  `;
+  }).join("");
+}
+function renderPeopleTotal(total){
+  const target=document.getElementById("people-total");
+  if(target)target.textContent=total===undefined||total===null?"Chưa có dữ liệu":String(total);
+}
+function onOcrFileSelected(input){
+  const file=input.files&&input.files.length?input.files[0]:null;
+  if(file){
+    const name=(file.name||"").toLowerCase();
+    if(!name.endsWith(".pdf")&&!name.endsWith(".docx")){
+      input.value="";
+      selectedOcrFile=null;
+      const target=document.getElementById("ocr-file-name");
+      if(target)target.textContent="Chỉ chấp nhận file .pdf hoặc .docx.";
+      return;
+    }
+  }
+  selectedOcrFile=file;
+  assignmentDataBySource["src-ocr"]=null;
+  if(currentAssignSource==="src-ocr")assignmentData=null;
+  const target=document.getElementById("ocr-file-name");
+  if(target)target.textContent=selectedOcrFile?`Đang chọn: ${selectedOcrFile.name}`:"Chưa chọn file. Hỗ trợ PDF/DOCX.";
+  if(currentAssignSource==="src-ocr"){
+    renderAssignmentMessage(selectedOcrFile?`Đã chọn <b>${esc(selectedOcrFile.name)}</b>. Bấm <b>Phân công tự động</b> để phân công.`:INITIAL_ASSIGNMENT_MESSAGE);
+  }
+}
+function normalizeSettings(settings){
+  const normalized={...DEFAULT_SETTINGS,...(settings||{})};
+  if(!normalized.provider&&normalized.model)normalized.provider=normalized.model;
+  normalized.provider=String(normalized.provider||DEFAULT_SETTINGS.provider).trim().toLowerCase();
+  if(!["openai","gemini","qwen"].includes(normalized.provider))normalized.provider=DEFAULT_SETTINGS.provider;
+  delete normalized.model;
+  return normalized;
+}
+function loadSettings(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY)||"{}");
+    const legacySaved=JSON.parse(localStorage.getItem(LEGACY_SETTINGS_STORAGE_KEY)||"{}");
+    if(!saved.provider&&legacySaved.provider)saved.provider=legacySaved.provider;
+    if(!saved.provider&&legacySaved.model)saved.provider=legacySaved.model;
+    const legacyProvider=localStorage.getItem(LEGACY_PROVIDER_STORAGE_KEY);
+    if(legacyProvider&&!saved.provider)saved.provider=legacyProvider;
+    return normalizeSettings(saved);
+  }catch(err){
+    return {...DEFAULT_SETTINGS};
+  }
+}
+function syncSettingsForm(){
+  activeSettings=normalizeSettings(activeSettings);
+  draftSettings={...activeSettings};
+  const provider=document.getElementById("settings-provider");
+  if(provider)provider.value=draftSettings.provider;
+  updateGlobalSettingsButton();
+}
+function openSettings(){
+  syncSettingsForm();
+  const modal=document.getElementById("settings-modal");
+  if(modal)modal.classList.add("open");
+}
+function closeSettings(event){
+  if(event&&event.target&&event.target.id!=="settings-modal")return;
+  const modal=document.getElementById("settings-modal");
+  if(modal)modal.classList.remove("open");
+}
+function updateDraftSetting(key,value){
+  draftSettings=normalizeSettings({...draftSettings,[key]:value});
+  const btn=document.getElementById("save-settings-btn");
+  if(btn){
+    btn.classList.remove("saved");
+    btn.textContent="Lưu";
+  }
+}
+function saveSettings(){
+  activeSettings=normalizeSettings(draftSettings);
+  localStorage.setItem(SETTINGS_STORAGE_KEY,JSON.stringify(activeSettings));
+  updateGlobalSettingsButton();
+  const btn=document.getElementById("save-settings-btn");
+  if(!btn)return;
+  btn.classList.add("saved");
+  btn.textContent="✓";
+}
+async function loadPeopleSummary(){
+  try{
+    const response=await fetch("/api/people-summary");
+    if(!response.ok)return;
+    const data=await response.json();
+    renderPeopleTotal(data.total_people);
+    renderStaff(data);
+  }catch(err){}
+}
+async function runAIAssign(btn){
+  if(currentAssignSource!=="src-ocr"){
+    renderAssignmentMessage("Chỉ tab <b>Từ tài liệu OCR</b> mới chạy phân công tự động.");
+    return;
+  }
+  if(!selectedOcrFile){
+    renderAssignmentMessage("Vui lòng chọn văn bản <b>.pdf</b> hoặc <b>.docx</b> trước khi phân công tự động.");
+    return;
+  }
+  const sourceId=currentAssignSource;
+  btn.textContent="⏳ Đang phân công...";
+  btn.disabled=true;
+  renderAssignmentLoading(selectedOcrFile.name);
+  try{
+    const form=new FormData();
+    form.append("file",selectedOcrFile);
+    appendActiveModelFields(form);
+    const response=await fetch("/api/assign-ocr",{method:"POST",body:form});
+    const data=await response.json();
+    if(!response.ok||data.error)throw new Error(data.error||"Backend error");
+    setAssignmentDataForSource(sourceId,data);
+    if(currentAssignSource===sourceId){
+      renderAssignments(data);
+      renderStaff(data);
+      renderPeopleTotal(data.total_people);
+    }
+  }catch(err){
+    const target=document.getElementById("assignment-list");
+    if(target&&currentAssignSource===sourceId){
+      target.style.pointerEvents="";
+      target.style.opacity="";
+      target.removeAttribute("aria-busy");
+      target.innerHTML=`${assignmentListHeader("Danh sách công việc cần phân công")}<div class="task-row"><div style="font-size:12px;color:var(--red);line-height:1.6">${esc(displayErrorMessage(err))}</div></div>`;
+    }
+  }finally{
+    btn.textContent="🤖 AI Phân công tự động";
+    btn.disabled=false;
+  }
+}
+async function saveAssign(){
+  const btn=document.getElementById("save-assign-btn");
+  if(!btn)return;
+  assignmentData=activeAssignmentData();
+  if(!assignmentData||(assignmentData.final_assignments||[]).length===0){
+    renderAssignmentMessage("Chưa có kết quả phân công để lưu.");
+    return;
+  }
+  btn.disabled=true;
+  btn.textContent="⏳";
+  try{
+    saveEditorFields();
+    if(currentAssignSource==="src-manual"){
+      const outputName=manualOutputNameValue();
+      if(!outputName){
+        const input=document.getElementById("manual-output-name");
+        if(input)input.focus();
+        const error=document.getElementById("manual-output-error");
+        if(error)error.style.display="block";
+        throw new Error("Vui lòng nhập tên file xuất.");
+      }
+      assignmentData.output_name=outputName;
+      assignmentData.source_file=outputName;
+      assignmentData.model="Manual";
+      assignmentData.is_manual_source=true;
+    }
+    setActiveAssignmentData(assignmentData);
+    const response=await fetch("/api/save-assignment",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(assignmentData),
+    });
+    const data=await response.json();
+    if(!response.ok||data.error)throw new Error(data.error||"Save failed");
+    btn.classList.add("saved");
+    btn.textContent="✓";
+  }catch(err){
+    btn.classList.remove("saved");
+    btn.textContent="Lỗi";
+    setTimeout(()=>{btn.textContent="💾 Lưu";},2200);
+    return;
+  }finally{
+    btn.disabled=false;
+  }
+  setTimeout(()=>{
+    btn.classList.remove("saved");
+    btn.textContent="💾 Lưu";
+  },2200);
+}
+function switchSrc(btn,id){
+  saveCurrentAssignmentDraft();
+  closeAssignmentEditor();
+  btn.closest(".tab-btn-group").querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("on"));
+  btn.classList.add("on");
+  currentAssignSource=id;
+  assignmentData=activeAssignmentData();
+  const uploadRow=document.getElementById("ocr-upload-row");
+  if(uploadRow)uploadRow.style.display=id==="src-ocr"?"flex":"none";
+  const manualOutputRow=document.getElementById("manual-output-row");
+  if(manualOutputRow)manualOutputRow.style.display=id==="src-manual"?"flex":"none";
+  if(id==="src-ocr"){
+    if(assignmentData){renderAssignments(assignmentData);renderStaff(assignmentData);}
+    else renderAssignmentMessage(selectedOcrFile?`Đã chọn <b>${esc(selectedOcrFile.name)}</b>. Bấm <b>Phân công tự động</b> để phân công.`:INITIAL_ASSIGNMENT_MESSAGE);
+    return;
+  }
+  if(id==="src-manual"){
+    restoreManualOutputName();
+    if(assignmentData){renderAssignments(assignmentData);renderStaff(assignmentData);}
+    else renderAssignmentMessage('Bấm <b>+ Thêm đầu việc</b> để nhập công việc thủ công.');
+    return;
+  }
+  const target=document.getElementById("assignment-list");
+  if(target)target.innerHTML=`${assignmentListHeader("Danh sách công việc cần phân công")}<div class="task-row"><div style="font-size:12px;color:var(--text-secondary);line-height:1.6">Chưa kết nối backend cho nguồn này.</div></div>`;
+}
+function selectStaff(card,id){
+  card.closest("[style*=overflow-y]").querySelectorAll(".nv-card").forEach(c2=>c2.classList.remove("selected"));
+  card.classList.add("selected");
+}
+// init word count
+window.addEventListener("DOMContentLoaded",()=>{updateWC();syncSettingsForm();loadPeopleSummary();loadKnowledgeSummary();});
+</script>
+</body>
+</html>

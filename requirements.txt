@@ -1,0 +1,9 @@
+langgraph
+langchain-openai
+google-genai
+python-dotenv
+qdrant-client
+openai
+mistralai
+pymupdf
+python-docx
